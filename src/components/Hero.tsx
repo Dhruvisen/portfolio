@@ -269,7 +269,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Black and White Portrait */}
+          {/* Right Column: Clear Color Portrait */}
           <div className="hero-photo-col" style={{ display: "flex", justifyContent: "center" }}>
             <div
               style={{
@@ -292,14 +292,13 @@ export default function Hero() {
                 style={{
                   objectFit: "cover",
                   objectPosition: "top",
-                  filter: "grayscale(100%) contrast(120%) brightness(95%)",
                 }}
               />
               <div
                 style={{
                   position: "absolute",
                   inset: 0,
-                  background: "linear-gradient(to top, rgba(10, 11, 15, 0.75) 0%, transparent 40%)",
+                  background: "linear-gradient(to top, rgba(10, 11, 15, 0.5) 0%, transparent 25%)",
                   pointerEvents: "none",
                 }}
               />
