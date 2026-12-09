@@ -1,6 +1,6 @@
 "use client";
+
 import { Brain, Cpu, Database, Code2, Workflow } from "lucide-react";
-import { personal } from "@/data/portfolio";
 
 const pillars = [
   {
@@ -11,7 +11,7 @@ const pillars = [
   {
     icon: Workflow,
     label: "Agentic AI Systems",
-    desc: "Designing multi-agent orchestration — agents that reason, use tools, and complete complex workflows.",
+    desc: "Designing multi-agent orchestration — agents that reason, use tools, and complete complex enterprise workflows.",
   },
   {
     icon: Code2,
@@ -34,92 +34,92 @@ export default function About() {
   return (
     <section id="about" className="section-padding">
       <div className="container-width">
-        <div style={{ maxWidth: "900px", margin: "0 auto" }}>
-          <div className="reveal-on-scroll">
+        <div
+          className="ref-card p-8 sm:p-12"
+          style={{ "--hue": "var(--accent)" } as React.CSSProperties}
+        >
+          <div className="mesh" aria-hidden="true" />
+
+          {/* Header */}
+          <div style={{ marginBottom: "2rem" }}>
             <span className="section-tag">About</span>
             <h2
               style={{
-                fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-                fontWeight: 700,
-                marginBottom: "1.5rem",
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: "clamp(2.25rem, 4.5vw, 3.5rem)",
+                fontWeight: 400,
+                lineHeight: 1.02,
+                color: "var(--ink)",
               }}
             >
               I build AI systems that{" "}
-              <span className="gradient-text">work in production</span>
+              <em className="gradient-text">work in production</em>
             </h2>
           </div>
 
+          {/* Bio text */}
           <div
-            className="reveal-on-scroll"
             style={{
-              display: "grid",
-              gridTemplateColumns: "1fr",
-              gap: "2rem",
-              marginBottom: "3rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "1.25rem",
+              marginBottom: "2.5rem",
+              maxWidth: "820px",
             }}
           >
             <p className="prose-bio">
-              I&apos;m an AI/ML Developer with hands-on experience building complete intelligent systems — 
+              I&apos;m an AI/ML Developer with hands-on experience building complete intelligent systems —
               not just model experiments. At{" "}
-              <strong style={{ color: "var(--text-primary)" }}>Hexylon Analytics</strong>, I design and 
-              integrate multi-agent architectures into enterprise ERP workflows: orchestrating specialized 
-              agents that handle HR queries, purchase order creation, OCR-based document processing, and 
+              <strong style={{ color: "var(--ink)" }}>Hexylon Analytics</strong>, I design and
+              integrate multi-agent architectures into enterprise ERP workflows: orchestrating specialized
+              agents that handle HR queries, purchase order creation, OCR-based document processing, and
               browser automation — all powered by LLMs.
             </p>
             <p className="prose-bio">
               My work spans the full AI stack:{" "}
-              <strong style={{ color: "var(--text-primary)" }}>RAG pipelines</strong> with vector databases, 
-              <strong style={{ color: "var(--text-primary)" }}> LLM fine-tuning</strong> for domain tasks, 
-              <strong style={{ color: "var(--text-primary)" }}> agentic orchestration</strong> for enterprise automation, and production backends with FastAPI and Django. I care about building systems 
-              that are reliable, maintainable, and useful — not just technically impressive.
+              <strong style={{ color: "var(--ink)" }}>RAG pipelines</strong> with vector databases,{" "}
+              <strong style={{ color: "var(--ink)" }}>LLM fine-tuning</strong> for domain tasks,{" "}
+              <strong style={{ color: "var(--ink)" }}>agentic orchestration</strong>, and production backends with FastAPI and Django. I care about building systems
+              that are reliable, maintainable, and useful in real-world environments.
             </p>
             <p className="prose-bio">
-              I&apos;ve also worked on NLP text processing, computer vision with OpenCV, face recognition for 
+              I&apos;ve also worked on NLP text processing with NLTK, computer vision with OpenCV, face recognition for
               attendance systems, and speech AI — integrating and fine-tuning TTS models like Orpheus and Veena.
             </p>
           </div>
 
-          {/* Pillars */}
+          {/* Unified Pillars Strip inside the single background card */}
           <div
-            className="reveal-on-scroll"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "1rem",
-            }}
+            className="grid grid-cols-1 gap-6 border-t pt-7 md:grid-cols-2 lg:grid-cols-5"
+            style={{ borderColor: "var(--line)" }}
           >
             {pillars.map((p) => (
-              <div
-                key={p.label}
-                className="glass-card"
-                style={{ padding: "1.25rem" }}
-              >
+              <div key={p.label} style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
                 <div
                   style={{
-                    width: "40px",
-                    height: "40px",
+                    width: "36px",
+                    height: "36px",
                     borderRadius: "10px",
-                    background: "rgba(99, 102, 241, 0.1)",
-                    border: "1px solid rgba(99, 102, 241, 0.2)",
+                    background: "rgba(124, 155, 255, 0.1)",
+                    border: "1px solid rgba(124, 155, 255, 0.22)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    marginBottom: "0.875rem",
                   }}
                 >
-                  <p.icon size={18} style={{ color: "var(--accent-primary)" }} />
+                  <p.icon size={17} style={{ color: "var(--accent)" }} />
                 </div>
                 <h3
                   style={{
-                    fontSize: "0.9rem",
+                    fontFamily: "'Geist', system-ui, sans-serif",
+                    fontSize: "0.92rem",
                     fontWeight: 600,
-                    marginBottom: "0.5rem",
-                    color: "var(--text-primary)",
+                    color: "var(--ink)",
                   }}
                 >
                   {p.label}
                 </h3>
-                <p style={{ fontSize: "0.83rem", lineHeight: 1.65, color: "var(--text-muted)" }}>
+                <p style={{ fontSize: "0.8rem", lineHeight: 1.55, color: "var(--muted)" }}>
                   {p.desc}
                 </p>
               </div>

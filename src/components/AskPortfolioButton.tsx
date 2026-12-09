@@ -83,7 +83,7 @@ export default function AskPortfolioButton() {
 
   return (
     <>
-      {/* Floating trigger button */}
+      {/* Floating trigger button (frosted dark pill with glowing violet sparkle icon) */}
       {!open && (
         <button
           onClick={() => setOpen(true)}
@@ -96,29 +96,50 @@ export default function AskPortfolioButton() {
             zIndex: 60,
             display: "flex",
             alignItems: "center",
-            gap: "8px",
-            padding: "0.7rem 1.25rem",
-            borderRadius: "100px",
-            background: "var(--accent-primary)",
-            color: "#fff",
-            border: "none",
+            gap: "10px",
+            padding: "0.45rem 1.1rem 0.45rem 0.5rem",
+            borderRadius: "9999px",
+            background: "var(--bg-glass)",
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
+            color: "var(--ink)",
+            border: "1px solid var(--line)",
             cursor: "pointer",
-            fontSize: "0.875rem",
-            fontWeight: 600,
-            boxShadow: "0 4px 20px rgba(99, 102, 241, 0.4)",
+            fontSize: "0.84rem",
+            fontWeight: 500,
+            boxShadow: "var(--glow-card)",
             transition: "all 0.25s ease",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget).style.transform = "translateY(-2px)";
-            (e.currentTarget).style.boxShadow = "0 8px 30px rgba(99, 102, 241, 0.55)";
+            e.currentTarget.style.transform = "translateY(-2px)";
+            e.currentTarget.style.borderColor = "var(--accent-2)";
+            e.currentTarget.style.boxShadow =
+              "0 12px 35px rgba(139, 92, 246, 0.25)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget).style.transform = "translateY(0)";
-            (e.currentTarget).style.boxShadow = "0 4px 20px rgba(99, 102, 241, 0.4)";
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.borderColor = "var(--line)";
+            e.currentTarget.style.boxShadow = "var(--glow-card)";
           }}
         >
-          <MessageSquare size={15} />
-          Ask my portfolio
+          <span
+            style={{
+              width: "28px",
+              height: "28px",
+              borderRadius: "50%",
+              background: "linear-gradient(135deg, #8b5cf6, #a855f7)",
+              boxShadow: "0 0 14px rgba(168, 85, 247, 0.55)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+            </svg>
+          </span>
+          <span>Ask my portfolio</span>
         </button>
       )}
 
@@ -352,7 +373,7 @@ export default function AskPortfolioButton() {
                 border: "1px solid var(--border-card)",
                 color: "var(--text-primary)",
                 fontSize: "0.83rem",
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "'Geist', sans-serif",
                 outline: "none",
                 opacity: loading ? 0.6 : 1,
               }}

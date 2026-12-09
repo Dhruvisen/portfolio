@@ -69,7 +69,7 @@ function createLabelTexture(
 
     // Text Label
     ctx.fillStyle = isHovered ? "#0f172a" : "#ffffff";
-    ctx.font = "bold 20px 'JetBrains Mono', monospace";
+    ctx.font = "bold 20px 'Geist Mono', monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
@@ -278,7 +278,7 @@ export default function SkillsOrbiter3D({
           position: "absolute",
           bottom: "12px",
           right: "16px",
-          fontFamily: "'JetBrains Mono', monospace",
+          fontFamily: "'Geist Mono', monospace",
           fontSize: "0.72rem",
           color: "var(--text-muted)",
           pointerEvents: "none",

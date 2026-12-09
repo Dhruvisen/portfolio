@@ -88,7 +88,7 @@ export default function Contact() {
     border: "1px solid var(--border-card)",
     color: "var(--text-primary)",
     fontSize: "0.9rem",
-    fontFamily: "'Inter', sans-serif",
+    fontFamily: "'Geist', sans-serif",
     transition: "border-color 0.2s ease",
     outline: "none",
   };
@@ -128,17 +128,35 @@ export default function Contact() {
     <section id="contact" className="section-padding">
       <div className="container-width">
         <div className="reveal-on-scroll" style={{ marginBottom: "3rem", textAlign: "center" }}>
-          <span className="section-tag" style={{ justifyContent: "center" }}>
-            Contact
-          </span>
-          <h2 style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", fontWeight: 700 }}>
+          <p
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: "0.75rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "var(--muted)",
+              marginBottom: "0.75rem",
+            }}
+          >
+            <span style={{ color: "var(--accent)" }}>(06)</span> Contact
+          </p>
+          <h2
+            style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: "clamp(2.5rem, 5.5vw, 4.25rem)",
+              fontWeight: 400,
+              lineHeight: 0.95,
+              letterSpacing: "-0.02em",
+              color: "var(--ink)",
+            }}
+          >
             Let&apos;s{" "}
-            <span className="gradient-text">Connect</span>
+            <em className="gradient-text">Connect</em>.
           </h2>
           <p
             style={{
-              fontSize: "1rem",
-              color: "var(--text-secondary)",
+              fontSize: "0.95rem",
+              color: "var(--muted)",
               marginTop: "0.75rem",
               maxWidth: "500px",
               margin: "0.75rem auto 0",
@@ -163,9 +181,10 @@ export default function Contact() {
             {contactLinks.map((link) => (
               <div
                 key={link.label}
-                className="glass-card"
-                style={{ padding: "1.125rem" }}
+                className="ref-card p-5"
+                style={{ "--hue": "var(--accent)" } as React.CSSProperties}
               >
+                <div className="mesh" aria-hidden="true" />
                 {link.href ? (
                   <a
                     href={link.href}

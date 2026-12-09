@@ -89,7 +89,7 @@ export default function Architecture() {
                       justifyContent: "center",
                       fontSize: "0.75rem",
                       fontWeight: 700,
-                      fontFamily: "'JetBrains Mono', monospace",
+                      fontFamily: "'Geist Mono', monospace",
                       color: step.color,
                       flexShrink: 0,
                     }}
@@ -113,7 +113,7 @@ export default function Architecture() {
                       style={{
                         fontSize: "0.75rem",
                         color: "var(--text-muted)",
-                        fontFamily: "'JetBrains Mono', monospace",
+                        fontFamily: "'Geist Mono', monospace",
                         marginTop: "2px",
                       }}
                     >
@@ -195,7 +195,7 @@ export default function Architecture() {
             <p
               style={{
                 fontSize: "0.75rem",
-                fontFamily: "'JetBrains Mono', monospace",
+                fontFamily: "'Geist Mono', monospace",
                 fontWeight: 600,
                 color: "var(--accent-primary)",
                 letterSpacing: "0.1em",

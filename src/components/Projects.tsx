@@ -3,20 +3,28 @@
 /**
  * Projects Component
  * -----------------------------------------------------------------------------
- * Displays Dhruvi's AI projects (Agentic ERP Platform, CodeBase RAG, Pathology Report AI Extractor, etc.).
- * Integrated with 3D ELEMENT #4: ProjectTiltCard - hardware-accelerated 3D tilt cards
- * with dynamic perspective depth, mouse light reflections, neon glow, and smooth modal transitions.
+ * Editorial showcase matching the reference layout:
+ * - Top 2-column flagship cards with problem/solution highlights & mesh glow
+ * - Full-width horizontal project rows below with circular action indicator
+ * - Interactive ProjectModal on click with full architecture pipeline
  */
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp, ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/BrandIcons";
 import { projects } from "@/data/portfolio";
-import ProjectTiltCard from "@/components/3d/ProjectTiltCard";
 
-function ProjectModal({ project, onClose }: { project: typeof projects[0]; onClose: () => void }) {
+function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: (typeof projects)[0];
+  onClose: () => void;
+}) {
   return (
     <div
+      role="dialog"
+      aria-modal="true"
       style={{
         position: "fixed",
         inset: 0,
@@ -25,35 +33,59 @@ function ProjectModal({ project, onClose }: { project: typeof projects[0]; onClo
         alignItems: "center",
         justifyContent: "center",
         padding: "1rem",
-        background: "rgba(0,0,0,0.75)",
-        backdropFilter: "blur(10px)",
+        background: "rgba(0,0,0,0.85)",
+        backdropFilter: "blur(12px)",
       }}
       onClick={onClose}
     >
       <div
         style={{
-          background: "var(--bg-card)",
+          background: "var(--bg-elev)",
           border: "1px solid var(--border-hover)",
-          borderRadius: "20px",
+          borderRadius: "24px",
           padding: "2rem",
           maxWidth: "720px",
           width: "100%",
           maxHeight: "85vh",
           overflowY: "auto",
-          boxShadow: "0 25px 50px -12px rgba(99, 102, 241, 0.25)",
+          boxShadow: "0 25px 60px -12px rgba(124, 155, 255, 0.25)",
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.5rem" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            marginBottom: "1.5rem",
+          }}
+        >
           <div>
-            <span className="category-pill" style={{ marginBottom: "0.5rem", display: "inline-block" }}>
+            <span
+              className="category-pill"
+              style={{ marginBottom: "0.5rem", display: "inline-block" }}
+            >
               {project.category}
             </span>
-            <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "0.375rem" }}>
+            <h2
+              style={{
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: "2rem",
+                fontWeight: 400,
+                color: "var(--ink)",
+                marginTop: "0.375rem",
+              }}
+            >
               {project.name}
             </h2>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", marginTop: "0.375rem" }}>
+            <p
+              style={{
+                fontSize: "0.95rem",
+                color: "var(--muted)",
+                marginTop: "0.375rem",
+              }}
+            >
               {project.tagline}
             </p>
           </div>
@@ -61,16 +93,16 @@ function ProjectModal({ project, onClose }: { project: typeof projects[0]; onClo
             onClick={onClose}
             aria-label="Close"
             style={{
-              background: "var(--bg-secondary)",
-              border: "1px solid var(--border-card)",
-              borderRadius: "8px",
+              background: "var(--glass)",
+              border: "1px solid var(--line)",
+              borderRadius: "9999px",
               width: "36px",
               height: "36px",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               cursor: "pointer",
-              color: "var(--text-secondary)",
+              color: "var(--muted)",
               flexShrink: 0,
               marginLeft: "1rem",
             }}
@@ -82,30 +114,69 @@ function ProjectModal({ project, onClose }: { project: typeof projects[0]; onClo
         {/* Problem & Solution */}
         {project.problem && (
           <div style={{ marginBottom: "1.5rem" }}>
-            <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--accent-primary)", marginBottom: "0.5rem" }}>
-              Problem
+            <h3
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.75rem",
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: "var(--accent)",
+                marginBottom: "0.5rem",
+              }}
+            >
+              Problem Statement
             </h3>
-            <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.7 }}>
+            <p
+              style={{
+                fontSize: "0.9rem",
+                color: "var(--text-secondary)",
+                lineHeight: 1.7,
+              }}
+            >
               {project.problem}
             </p>
           </div>
         )}
         {project.solution && (
           <div style={{ marginBottom: "1.5rem" }}>
-            <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--accent-primary)", marginBottom: "0.5rem" }}>
-              Solution
+            <h3
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.75rem",
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: "var(--accent-2)",
+                marginBottom: "0.5rem",
+              }}
+            >
+              Architectural Solution
             </h3>
-            <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.7 }}>
+            <p
+              style={{
+                fontSize: "0.9rem",
+                color: "var(--text-secondary)",
+                lineHeight: 1.7,
+              }}
+            >
               {project.solution}
             </p>
           </div>
         )}
 
-        {/* Architecture */}
+        {/* Pipeline Flow */}
         {project.architecture && project.architecture.length > 0 && (
           <div style={{ marginBottom: "1.5rem" }}>
-            <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--accent-primary)", marginBottom: "0.875rem" }}>
-              Architecture
+            <h3
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.75rem",
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: "var(--accent)",
+                marginBottom: "0.875rem",
+              }}
+            >
+              Pipeline Architecture
             </h3>
             <div
               style={{
@@ -114,29 +185,33 @@ function ProjectModal({ project, onClose }: { project: typeof projects[0]; onClo
                 gap: "0.5rem",
                 alignItems: "center",
                 padding: "1.25rem",
-                background: "var(--bg-secondary)",
-                borderRadius: "12px",
-                border: "1px solid var(--border-card)",
+                background: "var(--glass)",
+                borderRadius: "14px",
+                border: "1px solid var(--line)",
               }}
             >
               {project.architecture.map((step, i) => (
-                <div key={step.label} style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <div
+                  key={step.label}
+                  style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
+                >
                   <div
                     style={{
                       padding: "6px 14px",
                       borderRadius: "8px",
-                      background: "rgba(99,102,241,0.1)",
-                      border: "1px solid rgba(99,102,241,0.2)",
-                      fontSize: "0.8rem",
-                      fontWeight: 500,
-                      color: "var(--accent-secondary)",
-                      whiteSpace: "nowrap",
+                      background: "rgba(124,155,255,0.12)",
+                      border: "1px solid rgba(124,155,255,0.25)",
+                      fontSize: "0.78rem",
+                      fontFamily: "'Geist Mono', monospace",
+                      color: "var(--ink)",
                     }}
                   >
                     {step.label}
                   </div>
-                  {i < project.architecture.length - 1 && (
-                    <ArrowRight size={12} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
+                  {i < project.architecture!.length - 1 && (
+                    <span style={{ color: "var(--muted)", fontSize: "0.75rem" }}>
+                      →
+                    </span>
                   )}
                 </div>
               ))}
@@ -144,42 +219,19 @@ function ProjectModal({ project, onClose }: { project: typeof projects[0]; onClo
           </div>
         )}
 
-        {/* Agents */}
-        {project.agents && project.agents.length > 0 && (
-          <div style={{ marginBottom: "1.5rem" }}>
-            <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--accent-primary)", marginBottom: "0.5rem" }}>
-              Agents
-            </h3>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-              {project.agents.map((a) => (
-                <span key={a} className="tech-badge" style={{ background: "rgba(167,139,250,0.1)", borderColor: "rgba(167,139,250,0.25)", color: "var(--accent-violet)" }}>
-                  {a}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Tools */}
-        {project.tools && project.tools.length > 0 && (
-          <div style={{ marginBottom: "1.5rem" }}>
-            <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--accent-primary)", marginBottom: "0.5rem" }}>
-              Tools & Integrations
-            </h3>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-              {project.tools.map((t) => (
-                <span key={t} className="tech-badge">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Technologies */}
         <div style={{ marginBottom: "1.5rem" }}>
-          <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--accent-primary)", marginBottom: "0.5rem" }}>
-            Technologies
+          <h3
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: "0.75rem",
+              letterSpacing: "0.15em",
+              textTransform: "uppercase",
+              color: "var(--muted)",
+              marginBottom: "0.75rem",
+            }}
+          >
+            Technologies Used
           </h3>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
             {project.technologies.map((t) => (
@@ -190,228 +242,373 @@ function ProjectModal({ project, onClose }: { project: typeof projects[0]; onClo
           </div>
         </div>
 
-        {/* Links */}
-        <div style={{ display: "flex", gap: "0.75rem", paddingTop: "0.5rem", borderTop: "1px solid var(--border-card)" }}>
-          {project.github && (
+        {/* Footer Actions */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            paddingTop: "1rem",
+            borderTop: "1px solid var(--line)",
+          }}
+        >
+          {project.github ? (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
+              style={{ fontSize: "0.82rem", padding: "8px 18px" }}
             >
-              <GithubIcon size={14} /> View on GitHub
+              <GithubIcon size={14} />
+              View on GitHub
             </a>
-          )}
-          {!project.github && (
+          ) : (
             <span
               style={{
-                fontSize: "0.8rem",
-                color: "var(--text-muted)",
-                fontFamily: "'JetBrains Mono', monospace",
-                padding: "0.625rem 0",
+                fontSize: "0.78rem",
+                fontFamily: "'Geist Mono', monospace",
+                color: "var(--muted)",
               }}
             >
-              {project.status === "Production (Bluepixel)" || project.status === "Production"
-                ? "Production — private repository"
-                : project.status}
+              {project.status || "Production Deployment"}
             </span>
           )}
+
+          <button
+            onClick={onClose}
+            className="btn-secondary"
+            style={{ fontSize: "0.82rem", padding: "8px 18px" }}
+          >
+            Close
+          </button>
         </div>
       </div>
     </div>
   );
 }
 
-function ProjectCard({ project }: { project: typeof projects[0] }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      {/* 
-        -----------------------------------------------------------------------
-        3D ELEMENT #4: Project 3D Tilt Card
-        Wraps project card in hardware-accelerated 3D perspective tilt physics
-        -----------------------------------------------------------------------
-      */}
-      <ProjectTiltCard onClick={() => setOpen(true)}>
-        <div
-          className="glass-card"
-          style={{
-            padding: "1.5rem",
-            position: "relative",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          {/* Top category & github icon */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.875rem" }}>
-            <span className="category-pill">{project.category}</span>
-            <div style={{ display: "flex", gap: "6px" }}>
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label="GitHub repository"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "30px",
-                    height: "30px",
-                    borderRadius: "8px",
-                    background: "var(--bg-secondary)",
-                    border: "1px solid var(--border-card)",
-                    color: "var(--text-secondary)",
-                    transition: "all 0.2s",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--text-primary)";
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border-hover)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--text-secondary)";
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border-card)";
-                  }}
-                >
-                  <GithubIcon size={13} />
-                </a>
-              )}
-              {project.highlight && (
-                <span
-                  style={{
-                    fontSize: "0.65rem",
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontWeight: 600,
-                    padding: "3px 8px",
-                    borderRadius: "100px",
-                    background: "rgba(99,102,241,0.15)",
-                    color: "var(--accent-primary)",
-                    border: "1px solid rgba(99,102,241,0.3)",
-                  }}
-                >
-                  Featured
-                </span>
-              )}
-            </div>
-          </div>
-
-          <h3
-            style={{
-              fontSize: "1.05rem",
-              fontWeight: 700,
-              color: "var(--text-primary)",
-              marginBottom: "0.5rem",
-            }}
-          >
-            {project.name}
-          </h3>
-          <p
-            style={{
-              fontSize: "0.83rem",
-              color: "var(--text-secondary)",
-              lineHeight: 1.65,
-              marginBottom: "1.25rem",
-              flex: 1,
-            }}
-          >
-            {project.tagline}
-          </p>
-
-          {/* Tech badges */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", marginBottom: "1rem" }}>
-            {project.technologies.slice(0, 5).map((t) => (
-              <span key={t} className="tech-badge" style={{ fontSize: "0.68rem" }}>
-                {t}
-              </span>
-            ))}
-            {project.technologies.length > 5 && (
-              <span className="tech-badge" style={{ fontSize: "0.68rem" }}>
-                +{project.technologies.length - 5}
-              </span>
-            )}
-          </div>
-
-          {/* View details CTA */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "0.8rem",
-              fontWeight: 600,
-              color: "var(--accent-primary)",
-            }}
-          >
-            View details
-            <ArrowRight size={13} />
-          </div>
-        </div>
-      </ProjectTiltCard>
-
-      {open && <ProjectModal project={project} onClose={() => setOpen(false)} />}
-    </>
-  );
-}
-
 export default function Projects() {
-  const [showAll, setShowAll] = useState(false);
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-  const displayed = showAll ? projects : featured;
+  const [selectedProject, setSelectedProject] = useState<
+    (typeof projects)[0] | null
+  >(null);
+
+  const flagshipProjects = projects.slice(0, 2);
+  const secondaryProjects = projects.slice(2);
 
   return (
     <section id="projects" className="section-padding">
       <div className="container-width">
-        <div className="reveal-on-scroll" style={{ marginBottom: "3rem", display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "1rem" }}>
-          <div>
-            <span className="section-tag">Projects</span>
-            <h2 style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", fontWeight: 700 }}>
-              What I&apos;ve{" "}
-              <span className="gradient-text">Built</span>
-            </h2>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>
-              Hover cards for 3D tilt depth. Click any card to explore full architecture & details.
-            </p>
-          </div>
+        {/* Section Header */}
+        <div className="reveal-on-scroll" style={{ marginBottom: "2.75rem" }}>
+          <p
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: "0.75rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "var(--muted)",
+              marginBottom: "0.75rem",
+            }}
+          >
+            <span style={{ color: "var(--accent)" }}>(03)</span> Selected Work
+          </p>
+          <h2
+            style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: "clamp(2.5rem, 5.5vw, 4.25rem)",
+              fontWeight: 400,
+              lineHeight: 0.95,
+              letterSpacing: "-0.02em",
+              color: "var(--ink)",
+            }}
+          >
+            Systems that <em className="gradient-text">ship</em>.
+          </h2>
+          <p
+            style={{
+              fontSize: "0.95rem",
+              color: "var(--muted)",
+              marginTop: "0.75rem",
+              maxWidth: "560px",
+            }}
+          >
+            Click any project card to inspect full problem statements, architecture pipelines, and repositories.
+          </p>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-            gap: "1.25rem",
-          }}
-        >
-          {displayed.map((p) => (
-            <div key={p.id} className="reveal-on-scroll">
-              <ProjectCard project={p} />
+        {/* Top 2-Column Flagship Cards */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {flagshipProjects.map((project, idx) => (
+            <div
+              key={project.id}
+              data-cursor="READ"
+              onClick={() => setSelectedProject(project)}
+              className="ref-card group cursor-pointer p-7 sm:p-9"
+              style={
+                {
+                  "--hue": idx === 0 ? "var(--accent)" : "var(--accent-2)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                } as React.CSSProperties
+              }
+            >
+              <div className="mesh" aria-hidden="true" />
+
+              <div>
+                {/* Title & Category */}
+                <h3
+                  style={{
+                    fontFamily: "'Instrument Serif', Georgia, serif",
+                    fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
+                    fontWeight: 400,
+                    lineHeight: 1.08,
+                    color: "var(--ink)",
+                    marginBottom: "0.45rem",
+                  }}
+                >
+                  {project.name}
+                </h3>
+                <p
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: "0.72rem",
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    color: "var(--accent)",
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  {project.status} · {project.category}
+                </p>
+
+                {/* Description */}
+                <p
+                  style={{
+                    fontSize: "0.92rem",
+                    color: "var(--text-secondary)",
+                    lineHeight: 1.65,
+                    marginBottom: "1.35rem",
+                  }}
+                >
+                  {project.description}
+                </p>
+
+                {/* Key Problem & Solution Highlights */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.85rem",
+                    marginBottom: "1.75rem",
+                  }}
+                >
+                  {project.problem && (
+                    <p
+                      style={{
+                        fontSize: "0.85rem",
+                        color: "var(--muted)",
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      <strong style={{ color: "var(--ink)", fontWeight: 600 }}>
+                        Challenge.{" "}
+                      </strong>
+                      {project.problem}
+                    </p>
+                  )}
+                  {project.solution && (
+                    <p
+                      style={{
+                        fontSize: "0.85rem",
+                        color: "var(--muted)",
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      <strong style={{ color: "var(--ink)", fontWeight: 600 }}>
+                        Architecture.{" "}
+                      </strong>
+                      {project.solution}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Tech Pills */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+                {project.technologies.slice(0, 6).map((t) => (
+                  <span
+                    key={t}
+                    style={{
+                      padding: "4px 11px",
+                      borderRadius: "9999px",
+                      fontSize: "0.74rem",
+                      fontFamily: "'Geist Mono', monospace",
+                      background: "var(--glass)",
+                      border: "1px solid var(--line)",
+                      color: "var(--text-secondary)",
+                    }}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
 
-        {rest.length > 0 && (
-          <div style={{ textAlign: "center", marginTop: "2rem" }}>
-            <button
-              className="btn-secondary"
-              onClick={() => setShowAll(!showAll)}
-              style={{ margin: "0 auto" }}
+        {/* Bottom Full-Width Horizontal Project Rows */}
+        <div className="mt-4 flex flex-col gap-4">
+          {secondaryProjects.map((project, idx) => (
+            <div
+              key={project.id}
+              data-cursor="READ"
+              onClick={() => setSelectedProject(project)}
+              className="ref-card group cursor-pointer p-7 sm:px-9 sm:py-7"
+              style={
+                {
+                  "--hue":
+                    idx % 2 === 0 ? "var(--accent-2)" : "var(--accent-3)",
+                } as React.CSSProperties
+              }
             >
-              {showAll ? (
-                <>
-                  <ChevronUp size={15} /> Show fewer
-                </>
-              ) : (
-                <>
-                  <ChevronDown size={15} /> Show all {projects.length} projects
-                </>
-              )}
-            </button>
-          </div>
-        )}
+              <div className="mesh" aria-hidden="true" />
+
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                {/* Left: Status Pill + Title + Category */}
+                <div className="lg:col-span-5">
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "10px",
+                      marginBottom: "0.85rem",
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        padding: "3px 10px",
+                        borderRadius: "9999px",
+                        fontSize: "0.7rem",
+                        fontFamily: "'Geist Mono', monospace",
+                        background: "var(--glass)",
+                        border: "1px solid var(--line)",
+                        color: "var(--ink)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: "6px",
+                          height: "6px",
+                          borderRadius: "9999px",
+                          background: "var(--accent-2)",
+                        }}
+                      />
+                      {project.status}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: "0.7rem",
+                        letterSpacing: "0.14em",
+                        textTransform: "uppercase",
+                        color: "var(--muted)",
+                      }}
+                    >
+                      {project.category}
+                    </span>
+                  </div>
+
+                  <h3
+                    style={{
+                      fontFamily: "'Instrument Serif', Georgia, serif",
+                      fontSize: "clamp(1.65rem, 2.8vw, 2.1rem)",
+                      fontWeight: 400,
+                      lineHeight: 1.08,
+                      color: "var(--ink)",
+                      marginBottom: "0.35rem",
+                    }}
+                  >
+                    {project.name}
+                  </h3>
+                  <p
+                    style={{
+                      fontFamily: "'Geist Mono', monospace",
+                      fontSize: "0.72rem",
+                      letterSpacing: "0.14em",
+                      textTransform: "uppercase",
+                      color: "var(--accent)",
+                    }}
+                  >
+                    {project.tagline}
+                  </p>
+                </div>
+
+                {/* Middle: Description + Tech Pills */}
+                <div className="lg:col-span-6">
+                  <p
+                    style={{
+                      fontSize: "0.9rem",
+                      color: "var(--text-secondary)",
+                      lineHeight: 1.65,
+                      marginBottom: "1rem",
+                    }}
+                  >
+                    {project.description}
+                  </p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+                    {project.technologies.map((t) => (
+                      <span
+                        key={t}
+                        style={{
+                          padding: "4px 11px",
+                          borderRadius: "9999px",
+                          fontSize: "0.74rem",
+                          fontFamily: "'Geist Mono', monospace",
+                          background: "var(--glass)",
+                          border: "1px solid var(--line)",
+                          color: "var(--text-secondary)",
+                        }}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right: Circular Arrow Indicator */}
+                <div className="flex justify-end lg:col-span-1">
+                  <span
+                    className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300"
+                    style={{
+                      border: "1px solid var(--line-strong)",
+                      color: "var(--ink)",
+                    }}
+                    aria-hidden="true"
+                  >
+                    {project.github ? (
+                      <ArrowUpRight size={16} />
+                    ) : (
+                      <ArrowRight size={16} />
+                    )}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
+
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }

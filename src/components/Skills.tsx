@@ -3,65 +3,136 @@
 /**
  * Skills Component
  * -----------------------------------------------------------------------------
- * Displays Dhruvi's technical expertise across AI, ML, LLMs, RAG, Databases, and tools.
- * Integrated with 3D ELEMENT #3: SkillsOrbiter3D - an orbiting 3D sphere cluster with
- * category filtering and interactive hover badges.
+ * Editorial 4-column card grid matching divyanshshukla.dev/#skills using
+ * Dhruvi's verified skills from portfolio.ts.
+ * Includes an optional toggle for the interactive 3D SkillsOrbiter3D view.
  */
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import dynamic from "next/dynamic";
+import { Box } from "lucide-react";
 import { skills } from "@/data/portfolio";
 
-// Dynamically import 3D Skills Orbiter canvas (SSR disabled)
 const SkillsOrbiter3D = dynamic(() => import("@/components/3d/SkillsOrbiter3D"), {
   ssr: false,
 });
 
-const categoryColors: Record<string, string> = {
-  "Generative AI & LLMs": "#6366f1",
-  "Frameworks & Orchestration": "#a78bfa",
-  "AI / ML": "#22d3ee",
-  "Languages & Backend": "#f472b6",
-  "Data & Databases": "#fb923c",
-  "Libraries & Tools": "#34d399",
-  "Platforms & Visualization": "#fbbf24",
-};
+interface SkillGroup {
+  title: string;
+  hue: string;
+  items: string[];
+}
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const categories = Object.keys(skills);
+  const [show3D, setShow3D] = useState(false);
+
+  // Organize Dhruvi's verified skills into 4 balanced editorial columns
+  const fourGroups: SkillGroup[] = useMemo(
+    () => [
+      {
+        title: "Generative AI & Agents",
+        hue: "var(--accent)",
+        items: [
+          ...skills["Generative AI & LLMs"].map((s) => s.name),
+          ...skills["Frameworks & Orchestration"].map((s) => s.name),
+        ],
+      },
+      {
+        title: "AI, ML & Vision",
+        hue: "var(--accent-2)",
+        items: skills["AI / ML"].map((s) => s.name),
+      },
+      {
+        title: "Backend & Databases",
+        hue: "var(--accent-3)",
+        items: [
+          ...skills["Languages & Backend"].map((s) => s.name),
+          ...skills["Data & Databases"].map((s) => s.name),
+        ],
+      },
+      {
+        title: "Automation & Tooling",
+        hue: "var(--accent)",
+        items: [
+          ...skills["Libraries & Tools"].map((s) => s.name),
+          ...skills["Platforms & Visualization"].map((s) => s.name),
+        ],
+      },
+    ],
+    []
+  );
+
+  const visibleGroups = fourGroups.filter(
+    (g) => activeCategory === null || activeCategory === g.title
+  );
 
   return (
-    <section
-      id="skills"
-      className="section-padding"
-      style={{
-        background: "linear-gradient(180deg, transparent, rgba(99,102,241,0.02) 50%, transparent)",
-      }}
-    >
+    <section id="skills" className="section-padding">
       <div className="container-width">
-        <div className="reveal-on-scroll" style={{ marginBottom: "2rem" }}>
-          <span className="section-tag">Skills</span>
-          <h2 style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", fontWeight: 700 }}>
-            Technical{" "}
-            <span className="gradient-text">Expertise</span>
-          </h2>
-          <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>
-            Explore skills in 3D or filter by technical category below.
-          </p>
+        {/* Section Header */}
+        <div
+          className="reveal-on-scroll"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: "1rem",
+            marginBottom: "2.5rem",
+          }}
+        >
+          <div>
+            <p
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.75rem",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                color: "var(--muted)",
+                marginBottom: "0.75rem",
+              }}
+            >
+              <span style={{ color: "var(--accent)" }}>(04)</span> Toolkit
+            </p>
+            <h2
+              style={{
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: "clamp(2.5rem, 5.5vw, 4.25rem)",
+                fontWeight: 400,
+                lineHeight: 0.95,
+                letterSpacing: "-0.02em",
+                color: "var(--ink)",
+                maxWidth: "760px",
+              }}
+            >
+              The stack behind the{" "}
+              <em className="gradient-text">answers</em>.
+            </h2>
+          </div>
+
+          <button
+            onClick={() => setShow3D((prev) => !prev)}
+            className="btn-secondary"
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: "0.76rem",
+              padding: "0.55rem 1.1rem",
+            }}
+          >
+            <Box size={14} style={{ color: "var(--accent)" }} />
+            {show3D ? "Hide 3D Cluster" : "3D Skill Cluster"}
+          </button>
         </div>
 
-        {/* 
-          -----------------------------------------------------------------------
-          3D ELEMENT #3: Floating 3D Skill Spheres Orbiting Cluster
-          R3F canvas displaying Python, PyTorch, LangChain, RAG, LLMs orbiting in 3D
-          -----------------------------------------------------------------------
-        */}
-        <div className="reveal-on-scroll">
-          <SkillsOrbiter3D activeCategory={activeCategory} />
-        </div>
+        {/* Optional 3D Skills Orbiter */}
+        {show3D && (
+          <div style={{ marginBottom: "2rem" }}>
+            <SkillsOrbiter3D activeCategory={null} />
+          </div>
+        )}
 
-        {/* Category filters */}
+        {/* Filter Pills */}
         <div
           className="reveal-on-scroll"
           style={{
@@ -74,157 +145,131 @@ export default function Skills() {
           <button
             onClick={() => setActiveCategory(null)}
             style={{
-              padding: "5px 14px",
-              borderRadius: "100px",
-              fontSize: "0.8rem",
-              fontWeight: 600,
-              fontFamily: "'JetBrains Mono', monospace",
+              padding: "6px 14px",
+              borderRadius: "9999px",
+              fontSize: "0.76rem",
+              fontWeight: 500,
+              fontFamily: "'Geist Mono', monospace",
               background:
-                activeCategory === null ? "var(--accent-primary)" : "var(--bg-card)",
-              color: activeCategory === null ? "#fff" : "var(--text-secondary)",
-              border: `1px solid ${activeCategory === null ? "var(--accent-primary)" : "var(--border-card)"}`,
+                activeCategory === null
+                  ? "rgba(124, 155, 255, 0.16)"
+                  : "var(--glass)",
+              color:
+                activeCategory === null ? "var(--ink)" : "var(--muted)",
+              border: `1px solid ${
+                activeCategory === null ? "var(--accent)" : "var(--line)"
+              }`,
               cursor: "pointer",
               transition: "all 0.2s ease",
             }}
           >
             All
           </button>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(activeCategory === cat ? null : cat)}
-              style={{
-                padding: "5px 14px",
-                borderRadius: "100px",
-                fontSize: "0.8rem",
-                fontWeight: 600,
-                background:
-                  activeCategory === cat
-                    ? `${categoryColors[cat]}20`
-                    : "var(--bg-card)",
-                color:
-                  activeCategory === cat
-                    ? categoryColors[cat]
-                    : "var(--text-secondary)",
-                border: `1px solid ${
-                  activeCategory === cat
-                    ? `${categoryColors[cat]}50`
-                    : "var(--border-card)"
-                }`,
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-              }}
-            >
-              {cat}
-            </button>
-          ))}
+          {fourGroups.map((group) => {
+            const isActive = activeCategory === group.title;
+            return (
+              <button
+                key={group.title}
+                onClick={() =>
+                  setActiveCategory(isActive ? null : group.title)
+                }
+                style={{
+                  padding: "6px 14px",
+                  borderRadius: "9999px",
+                  fontSize: "0.76rem",
+                  fontWeight: 500,
+                  fontFamily: "'Geist Mono', monospace",
+                  background: isActive
+                    ? "rgba(124, 155, 255, 0.14)"
+                    : "var(--glass)",
+                  color: isActive ? "var(--ink)" : "var(--muted)",
+                  border: `1px solid ${
+                    isActive ? group.hue : "var(--line)"
+                  }`,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                {group.title}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Detailed Skills Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-            gap: "1rem",
-          }}
-        >
-          {categories
-            .filter((cat) => activeCategory === null || activeCategory === cat)
-            .map((cat) => (
+        {/* 4-Column Reference Card Grid */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {visibleGroups.map((group, idx) => (
+            <div key={group.title} className="reveal-on-scroll h-full">
               <div
-                key={cat}
-                className="glass-card reveal-on-scroll"
-                style={{ padding: "1.375rem" }}
+                className="ref-card h-full p-7"
+                style={{ "--hue": group.hue } as React.CSSProperties}
               >
-                {/* Category header */}
-                <div
+                <div className="mesh" aria-hidden="true" />
+
+                <p
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    marginBottom: "1.125rem",
-                    paddingBottom: "0.75rem",
-                    borderBottom: `1px solid ${categoryColors[cat] ?? "var(--border-card)"}25`,
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: "0.72rem",
+                    letterSpacing: "0.2em",
+                    color: "var(--muted)",
+                    textTransform: "uppercase",
                   }}
                 >
-                  <div
-                    style={{
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "50%",
-                      background: categoryColors[cat] ?? "var(--accent-primary)",
-                      boxShadow: `0 0 8px ${categoryColors[cat] ?? "var(--accent-primary)"}60`,
-                    }}
-                  />
-                  <h3
-                    style={{
-                      fontSize: "0.83rem",
-                      fontWeight: 700,
-                      color: categoryColors[cat] ?? "var(--accent-primary)",
-                      fontFamily: "'JetBrains Mono', monospace",
-                      letterSpacing: "0.03em",
-                    }}
-                  >
-                    {cat}
-                  </h3>
-                </div>
+                  {String(idx + 1).padStart(2, "0")}
+                </p>
 
-                {/* Skills List */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                  {(skills as Record<string, Array<{ name: string; level: string }>>)[cat].map(
-                    (skill) => (
-                      <div key={skill.name}>
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            marginBottom: "4px",
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontSize: "0.85rem",
-                              fontWeight: 500,
-                              color: "var(--text-secondary)",
-                            }}
-                          >
-                            {skill.name}
-                          </span>
-                          <span
-                            style={{
-                              fontSize: "0.68rem",
-                              fontFamily: "'JetBrains Mono', monospace",
-                              color: "var(--text-muted)",
-                              fontWeight: 500,
-                            }}
-                          >
-                            {skill.level}
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            height: "3px",
-                            borderRadius: "100px",
-                            background: "var(--bg-secondary)",
-                            overflow: "hidden",
-                          }}
-                        >
-                          <div
-                            className={`skill-level-${skill.level.toLowerCase()}`}
-                            style={{
-                              height: "100%",
-                              borderRadius: "100px",
-                              transition: "width 0.6s ease",
-                            }}
-                          />
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
+                <h3
+                  style={{
+                    marginTop: "1.35rem",
+                    fontFamily: "'Instrument Serif', Georgia, serif",
+                    fontSize: "1.85rem",
+                    fontWeight: 400,
+                    lineHeight: 1.08,
+                    color: "var(--ink)",
+                  }}
+                >
+                  {group.title}
+                </h3>
+
+                <ul
+                  style={{
+                    marginTop: "1.25rem",
+                    listStyle: "none",
+                    padding: 0,
+                  }}
+                >
+                  {group.items.map((item, sIdx) => (
+                    <li
+                      key={item}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "0.75rem",
+                        padding: "0.6rem 0",
+                        fontSize: "0.9rem",
+                        color: "var(--ink)",
+                        borderTop:
+                          sIdx === 0 ? "none" : "1px solid var(--line)",
+                      }}
+                    >
+                      <span>{item}</span>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: "6px",
+                          height: "6px",
+                          borderRadius: "9999px",
+                          background: group.hue,
+                          flexShrink: 0,
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,52 +1,75 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* ─── Color System ─── */
+/* ─── Color System (Matched to Reference) ─── */
 :root {
   /* Dark theme (default) */
-  --bg-primary: #0a0b0f;
-  --bg-secondary: #0f1117;
-  --bg-card: #13151e;
-  --bg-card-hover: #1a1d28;
-  --bg-glass: rgba(19, 21, 30, 0.7);
+  --bg: #07090f;
+  --bg-elev: #0d111b;
+  --ink: #eef1f8;
+  --muted: #9aa3b8;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #7c9bff;
+  --accent-2: #c084fc;
+  --accent-3: #5eead4;
+  --glass: rgba(255, 255, 255, 0.035);
+  --glass-strong: rgba(255, 255, 255, 0.06);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  /* Mapped site variables */
+  --bg-primary: #07090f;
+  --bg-secondary: #0d111b;
+  --bg-card: rgba(255, 255, 255, 0.035);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --bg-glass: rgba(13, 17, 27, 0.78);
 
-  --accent-primary: #6366f1;
-  --accent-secondary: #818cf8;
-  --accent-cyan: #22d3ee;
-  --accent-violet: #a78bfa;
+  --text-primary: #eef1f8;
+  --text-secondary: #c2c9d9;
+  --text-muted: #9aa3b8;
+
+  --accent-primary: #7c9bff;
+  --accent-secondary: #a5b4fc;
+  --accent-cyan: #5eead4;
+  --accent-violet: #c084fc;
   --accent-pink: #e879f9;
 
-  --border-subtle: rgba(99, 102, 241, 0.12);
-  --border-card: rgba(255, 255, 255, 0.06);
-  --border-hover: rgba(99, 102, 241, 0.4);
+  --border-subtle: rgba(124, 155, 255, 0.14);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(192, 132, 252, 0.4);
 
-  --glow-primary: 0 0 40px rgba(99, 102, 241, 0.15);
-  --glow-card: 0 0 0 1px rgba(99, 102, 241, 0.08), 0 4px 24px rgba(0, 0, 0, 0.4);
-  --glow-accent: 0 0 20px rgba(99, 102, 241, 0.3);
+  --glow-primary: 0 0 40px rgba(124, 155, 255, 0.15);
+  --glow-card: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+  --glow-accent: 0 0 24px rgba(192, 132, 252, 0.2);
 
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.75);
 
   --nav-height: 64px;
 }
 
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
+  --bg: #f6f7fb;
+  --bg-elev: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.22);
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-3: #0d9488;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+
+  --bg-primary: #f6f7fb;
+  --bg-secondary: #eef1f7;
+  --bg-card: rgba(255, 255, 255, 0.78);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
   --bg-glass: rgba(255, 255, 255, 0.85);
 
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
 
   --accent-primary: #4f46e5;
   --accent-secondary: #6366f1;
@@ -55,65 +78,88 @@
   --accent-pink: #c026d3;
 
   --border-subtle: rgba(79, 70, 229, 0.15);
-  --border-card: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(79, 70, 229, 0.5);
+  --border-card: rgba(15, 23, 42, 0.08);
+  --border-hover: rgba(79, 70, 229, 0.45);
 
   --glow-primary: 0 0 40px rgba(79, 70, 229, 0.08);
-  --glow-card: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 24px rgba(0, 0, 0, 0.08);
-  --glow-accent: 0 0 20px rgba(79, 70, 229, 0.2);
+  --glow-card: 0 14px 36px -18px rgba(15, 23, 42, 0.12);
+  --glow-accent: 0 0 24px rgba(79, 70, 229, 0.14);
 
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 18px 45px -15px rgba(15, 23, 42, 0.14);
 }
 
-/* ─── Base Reset ─── */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ─── Base Reset & Typography (inside @layer base for Tailwind v4) ─── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  h4, h5, h6 {
+    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  code, pre, .mono, .font-mono {
+    font-family: 'Geist Mono', monospace;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
+/* ─── Custom Cursor Mode (desktop fine pointer) ─── */
+html.has-custom-cursor,
+html.has-custom-cursor body,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"] {
+  cursor: none !important;
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-}
-
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
-}
-
-/* ─── Typography ─── */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-p {
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-code, pre, .mono {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: text !important;
 }
 
 /* ─── Scrollbar ─── */
@@ -171,31 +217,75 @@ code, pre, .mono {
   }
 }
 
-/* ─── Glass Card ─── */
+/* ─── Glass & Reference Card (.card + .mesh) ─── */
 .glass-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: 16px;
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
   box-shadow: var(--glow-card);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
 }
 
 .glass-card:hover {
+  background: var(--glass-strong);
   border-color: var(--border-hover);
   box-shadow: var(--glow-card), var(--glow-accent);
   transform: translateY(-2px);
 }
 
-/* ─── Gradient Text ─── */
+.ref-card {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.ref-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--glow-card), 0 0 30px rgba(124, 155, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.ref-card .mesh {
+  position: absolute;
+  inset: -20%;
+  z-index: -2;
+  filter: blur(50px);
+  opacity: 0.45;
+  pointer-events: none;
+  background:
+    radial-gradient(35% 40% at 75% 25%, var(--hue, var(--accent)), transparent 70%),
+    radial-gradient(30% 35% at 20% 85%, var(--accent-2), transparent 70%);
+}
+
+[data-theme="light"] .ref-card .mesh {
+  opacity: 0.16;
+}
+
+/* ─── Gradient Text (Instrument Serif Italic Accent) ─── */
 .gradient-text {
-  background: linear-gradient(135deg in oklch, var(--accent-primary), var(--accent-violet), var(--accent-cyan));
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 55%, var(--accent-2) 85%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  margin-left: -0.06em;
+  padding-left: 0.06em;
+  padding-right: 0.1em;
 }
 
 .gradient-text-subtle {
-  background: linear-gradient(135deg in oklch, var(--text-primary), var(--accent-secondary));
+  font-family: 'Instrument Serif', Georgia, serif;
+  background: linear-gradient(135deg, var(--ink) 20%, var(--accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -210,7 +300,7 @@ code, pre, .mono {
   border-radius: 100px;
   font-size: 0.75rem;
   font-weight: 500;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   background: rgba(99, 102, 241, 0.1);
   border: 1px solid rgba(99, 102, 241, 0.2);
   color: var(--accent-secondary);
@@ -231,7 +321,7 @@ code, pre, .mono {
   gap: 8px;
   font-size: 0.75rem;
   font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-primary);
@@ -370,7 +460,7 @@ code, pre, .mono {
 /* ─── Category pill ─── */
 .category-pill {
   font-size: 0.7rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   font-weight: 500;
   padding: 2px 8px;
   border-radius: 100px;

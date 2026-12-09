@@ -1,204 +1,214 @@
 "use client";
 
-import { GraduationCap, Award, Calendar, MapPin, Trophy, CheckCircle2 } from "lucide-react";
 import { education, certifications } from "@/data/portfolio";
 
 export default function Education() {
   return (
     <section id="education" className="section-padding">
       <div className="container-width">
-        {/* Header */}
-        <div style={{ marginBottom: "3rem" }}>
-          <span className="section-tag">Academic & Credentials</span>
-          <h2 className="section-title">
-            Education & <span className="gradient-text">Certifications</span>
-          </h2>
-          <p className="section-subtitle" style={{ marginTop: "0.5rem" }}>
-            Formal engineering degree in Information Technology, verified competitive hackathons, and certified machine learning credentials.
+        <div className="reveal-on-scroll" style={{ marginBottom: "2.5rem" }}>
+          <p
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: "0.75rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "var(--muted)",
+              marginBottom: "0.65rem",
+            }}
+          >
+            <span style={{ color: "var(--accent)" }}>(05)</span> Background
           </p>
+          <h2
+            style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: "clamp(2.5rem, 5.5vw, 4.25rem)",
+              fontWeight: 400,
+              lineHeight: 0.95,
+              letterSpacing: "-0.02em",
+              color: "var(--ink)",
+            }}
+          >
+            Education &amp; <em className="gradient-text">credentials</em>.
+          </h2>
         </div>
 
-        {/* Two Equal Columns */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "2rem",
-          }}
-        >
-          {/* Card 1: Formal Education */}
-          <div className="glass-card" style={{ padding: "2rem" }}>
-            <div
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* Card 1: Education */}
+          <div
+            className="ref-card reveal-on-scroll p-7 sm:p-8"
+            style={{ "--hue": "var(--accent)" } as React.CSSProperties}
+          >
+            <div className="mesh" aria-hidden="true" />
+            <p
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                paddingBottom: "1.25rem",
-                marginBottom: "1.75rem",
-                borderBottom: "1px solid var(--border-card)",
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.72rem",
+                letterSpacing: "0.2em",
+                color: "var(--muted)",
+                textTransform: "uppercase",
               }}
             >
-              <div
-                style={{
-                  width: "42px",
-                  height: "42px",
-                  borderRadius: "12px",
-                  background: "rgba(99, 102, 241, 0.12)",
-                  border: "1px solid rgba(99, 102, 241, 0.25)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
-              >
-                <GraduationCap size={20} style={{ color: "var(--accent-primary)" }} />
-              </div>
-              <div>
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-primary)" }}>
-                  Formal Education
-                </h3>
-                <span style={{ fontSize: "0.75rem", fontFamily: "'JetBrains Mono', monospace", color: "var(--text-muted)" }}>
-                  Academic Qualifications
-                </span>
-              </div>
-            </div>
+              01 · Academic
+            </p>
+            <h3
+              style={{
+                marginTop: "1rem",
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: "1.85rem",
+                fontWeight: 400,
+                color: "var(--ink)",
+              }}
+            >
+              Education
+            </h3>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-              {education.map((item) => (
-                <div
-                  key={item.degree}
+            <ul style={{ marginTop: "1.25rem", listStyle: "none", padding: 0 }}>
+              {education.map((ed, idx) => (
+                <li
+                  key={ed.degree}
                   style={{
-                    padding: "1.25rem",
-                    borderRadius: "12px",
-                    background: "var(--bg-secondary)",
-                    border: "1px solid var(--border-card)",
+                    padding: "0.9rem 0",
+                    borderTop: idx === 0 ? "none" : "1px solid var(--line)",
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem", marginBottom: "0.5rem" }}>
-                    <h4 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--text-primary)" }}>
-                      {item.degree}
-                    </h4>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "baseline",
+                      justifyContent: "space-between",
+                      gap: "0.5rem",
+                      marginBottom: "0.25rem",
+                    }}
+                  >
                     <span
                       style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "5px",
-                        fontSize: "0.75rem",
-                        fontFamily: "'JetBrains Mono', monospace",
-                        color: "var(--accent-secondary)",
-                        flexShrink: 0,
+                        fontSize: "0.95rem",
+                        fontWeight: 600,
+                        color: "var(--ink)",
                       }}
                     >
-                      <Calendar size={12} />
-                      {item.duration}
+                      {ed.degree}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: "0.74rem",
+                        color: "var(--accent)",
+                      }}
+                    >
+                      {ed.duration}
                     </span>
                   </div>
-
-                  <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
-                    {item.institution}
-                  </p>
-
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "0.78rem", color: "var(--text-muted)" }}>
-                    <MapPin size={12} />
-                    <span>{item.location}</span>
+                  <div style={{ fontSize: "0.86rem", color: "var(--text-secondary)" }}>
+                    {ed.institution}
                   </div>
-                </div>
+                  <div
+                    style={{
+                      fontFamily: "'Geist Mono', monospace",
+                      fontSize: "0.74rem",
+                      color: "var(--muted)",
+                      marginTop: "0.2rem",
+                    }}
+                  >
+                    {ed.location}
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Card 2: Certifications & Achievements */}
-          <div className="glass-card" style={{ padding: "2rem" }}>
-            <div
+          <div
+            className="ref-card reveal-on-scroll p-7 sm:p-8"
+            style={{ "--hue": "var(--accent-2)" } as React.CSSProperties}
+          >
+            <div className="mesh" aria-hidden="true" />
+            <p
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                paddingBottom: "1.25rem",
-                marginBottom: "1.75rem",
-                borderBottom: "1px solid var(--border-card)",
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.72rem",
+                letterSpacing: "0.2em",
+                color: "var(--muted)",
+                textTransform: "uppercase",
               }}
             >
-              <div
-                style={{
-                  width: "42px",
-                  height: "42px",
-                  borderRadius: "12px",
-                  background: "rgba(167, 139, 250, 0.12)",
-                  border: "1px solid rgba(167, 139, 250, 0.25)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
-              >
-                <Award size={20} style={{ color: "var(--accent-violet)" }} />
-              </div>
-              <div>
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-primary)" }}>
-                  Certifications & Hackathons
-                </h3>
-                <span style={{ fontSize: "0.75rem", fontFamily: "'JetBrains Mono', monospace", color: "var(--text-muted)" }}>
-                  Verified Coursework & Finalist Awards
-                </span>
-              </div>
-            </div>
+              02 · Verified
+            </p>
+            <h3
+              style={{
+                marginTop: "1rem",
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: "1.85rem",
+                fontWeight: 400,
+                color: "var(--ink)",
+              }}
+            >
+              Certifications &amp; Hackathons
+            </h3>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-              {certifications.map((cert) => {
+            <ul style={{ marginTop: "1.25rem", listStyle: "none", padding: 0 }}>
+              {certifications.map((cert, idx) => {
                 const isHackathon = cert.type === "hackathon";
-
                 return (
-                  <div
+                  <li
                     key={cert.title}
                     style={{
-                      padding: "1rem 1.25rem",
-                      borderRadius: "12px",
-                      background: "var(--bg-secondary)",
-                      border: "1px solid var(--border-card)",
                       display: "flex",
                       alignItems: "flex-start",
-                      gap: "12px",
+                      justifyContent: "space-between",
+                      gap: "0.75rem",
+                      padding: "0.75rem 0",
+                      borderTop: idx === 0 ? "none" : "1px solid var(--line)",
                     }}
                   >
-                    <div style={{ marginTop: "3px", flexShrink: 0 }}>
-                      {isHackathon ? (
-                        <Trophy size={16} style={{ color: "var(--accent-violet)" }} />
-                      ) : (
-                        <CheckCircle2 size={16} style={{ color: "var(--accent-primary)" }} />
-                      )}
-                    </div>
-
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem" }}>
-                        <h4 style={{ fontSize: "0.925rem", fontWeight: 600, color: "var(--text-primary)" }}>
-                          {cert.title}
-                        </h4>
-                        <span
-                          style={{
-                            fontSize: "0.68rem",
-                            fontFamily: "'JetBrains Mono', monospace",
-                            fontWeight: 600,
-                            padding: "2px 8px",
-                            borderRadius: "100px",
-                            background: isHackathon ? "rgba(167, 139, 250, 0.15)" : "rgba(99, 102, 241, 0.15)",
-                            color: isHackathon ? "var(--accent-violet)" : "var(--accent-secondary)",
-                            border: `1px solid ${isHackathon ? "rgba(167, 139, 250, 0.3)" : "rgba(99, 102, 241, 0.3)"}`,
-                            flexShrink: 0,
-                          }}
-                        >
-                          {isHackathon ? "HACKATHON" : "CERT"}
-                        </span>
+                    <div>
+                      <div
+                        style={{
+                          fontSize: "0.9rem",
+                          fontWeight: 500,
+                          color: "var(--ink)",
+                        }}
+                      >
+                        {cert.title}
                       </div>
-
-                      <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", marginTop: "4px" }}>
-                        {cert.issuer} {cert.detail ? `• ${cert.detail}` : ""}
-                      </p>
+                      <div
+                        style={{
+                          fontSize: "0.78rem",
+                          color: "var(--muted)",
+                          marginTop: "0.15rem",
+                        }}
+                      >
+                        {cert.issuer}
+                        {cert.detail ? ` · ${cert.detail}` : ""}
+                      </div>
                     </div>
-                  </div>
+                    <span
+                      style={{
+                        flexShrink: 0,
+                        fontSize: "0.68rem",
+                        padding: "2px 8px",
+                        borderRadius: "9999px",
+                        fontFamily: "'Geist Mono', monospace",
+                        fontWeight: 500,
+                        background: isHackathon
+                          ? "rgba(192, 132, 252, 0.14)"
+                          : "rgba(124, 155, 255, 0.12)",
+                        color: isHackathon ? "var(--accent-2)" : "var(--accent)",
+                        border: `1px solid ${
+                          isHackathon
+                            ? "rgba(192, 132, 252, 0.3)"
+                            : "rgba(124, 155, 255, 0.25)"
+                        }`,
+                      }}
+                    >
+                      {isHackathon ? "HACKATHON" : "CERT"}
+                    </span>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
         </div>
       </div>

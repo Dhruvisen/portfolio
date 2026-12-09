@@ -403,12 +403,20 @@ export const education = [
 
 export const githubRepos = [
   {
+    name: "callpulse-ai",
+    description: "AI-powered voice and calling workflow application",
+    language: "JavaScript",
+    url: "https://github.com/Dhruvisen/callpulse-ai",
+    stars: 0,
+    updatedAt: "2026-12-09",
+  },
+  {
     name: "RAG",
     description: "Retrieval-Augmented Generation system with ChromaDB and Qdrant support",
     language: "Python",
     url: "https://github.com/Dhruvisen/RAG",
     stars: 0,
-    updatedAt: "2026-09-24",
+    updatedAt: "2026-10-06",
   },
   {
     name: "CodeBase-RAG",
@@ -435,20 +443,12 @@ export const githubRepos = [
     updatedAt: "2026-06-10",
   },
   {
-    name: "Text-Summarizer",
-    description: "NLP-powered text summarization using transformer models",
+    name: "Custom_Image_Generation",
+    description: "Custom generative image synthesis pipeline and experiments",
     language: "Jupyter Notebook",
-    url: "https://github.com/Dhruvisen/Text-Summarizer",
+    url: "https://github.com/Dhruvisen/Custom_Image_Generation",
     stars: 0,
-    updatedAt: "2025-01-12",
-  },
-  {
-    name: "Chicken-Disease-Classification",
-    description: "Deep learning model for image-based disease classification",
-    language: "Jupyter Notebook",
-    url: "https://github.com/Dhruvisen/Chicken-Disease-Classification",
-    stars: 0,
-    updatedAt: "2025-01-21",
+    updatedAt: "2026-06-05",
   },
 ];
 

@@ -37,20 +37,40 @@ export default function GitHubSection() {
           }}
         >
           <div>
-            <span className="section-tag">GitHub</span>
-            <h2 style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", fontWeight: 700 }}>
+            <p
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.75rem",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                color: "var(--muted)",
+                marginBottom: "0.75rem",
+              }}
+            >
+              <span style={{ color: "var(--accent)" }}>(05)</span> GitHub
+            </p>
+            <h2
+              style={{
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: "clamp(2.5rem, 5.5vw, 4.25rem)",
+                fontWeight: 400,
+                lineHeight: 0.95,
+                letterSpacing: "-0.02em",
+                color: "var(--ink)",
+              }}
+            >
               Open Source{" "}
-              <span className="gradient-text">Work</span>
+              <em className="gradient-text">Work</em>.
             </h2>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>
+            <p style={{ fontSize: "0.95rem", color: "var(--muted)", marginTop: "0.65rem" }}>
               Curated repositories from{" "}
               <a
                 href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  color: "var(--accent-primary)",
-                  fontFamily: "'JetBrains Mono', monospace",
+                  color: "var(--accent)",
+                  fontFamily: "'Geist Mono', monospace",
                 }}
               >
                 @Dhruvisen
@@ -76,21 +96,22 @@ export default function GitHubSection() {
             gap: "1rem",
           }}
         >
-          {githubRepos.map((repo) => (
+          {githubRepos.map((repo, idx) => (
             <a
               key={repo.name}
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card reveal-on-scroll"
+              className="ref-card reveal-on-scroll p-6"
               style={{
-                padding: "1.25rem",
+                "--hue": idx % 2 === 0 ? "var(--accent)" : "var(--accent-2)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "0.75rem",
                 textDecoration: "none",
-              }}
+              } as React.CSSProperties}
             >
+              <div className="mesh" aria-hidden="true" />
               {/* Repo name */}
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.5rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -100,7 +121,7 @@ export default function GitHubSection() {
                       fontSize: "0.9rem",
                       fontWeight: 600,
                       color: "var(--accent-primary)",
-                      fontFamily: "'JetBrains Mono', monospace",
+                      fontFamily: "'Geist Mono', monospace",
                     }}
                   >
                     {repo.name}
@@ -154,7 +175,7 @@ export default function GitHubSection() {
                 )}
                 <div style={{ display: "flex", alignItems: "center", gap: "4px", marginLeft: "auto" }}>
                   <Calendar size={11} style={{ color: "var(--text-muted)" }} />
-                  <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontFamily: "'JetBrains Mono', monospace" }}>
+                  <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontFamily: "'Geist Mono', monospace" }}>
                     {timeAgo(repo.updatedAt)}
                   </span>
                 </div>
@@ -165,19 +186,16 @@ export default function GitHubSection() {
 
         {/* GitHub contribution note */}
         <div
-          className="reveal-on-scroll"
+          className="ref-card reveal-on-scroll mt-8 p-6"
           style={{
-            marginTop: "2rem",
-            padding: "1.25rem 1.5rem",
-            background: "var(--bg-card)",
-            borderRadius: "12px",
-            border: "1px solid var(--border-card)",
+            "--hue": "var(--accent-2)",
             display: "flex",
             alignItems: "center",
             gap: "1rem",
             flexWrap: "wrap",
-          }}
+          } as React.CSSProperties}
         >
+          <div className="mesh" aria-hidden="true" />
           <div
             style={{
               width: "36px",

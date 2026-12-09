@@ -256,7 +256,7 @@ export default function AgentSandbox() {
             <Sparkles size={13} style={{ color: "#c084fc" }} />
             <span
               style={{
-                fontFamily: "'JetBrains Mono', monospace",
+                fontFamily: "'Geist Mono', monospace",
                 fontSize: "0.75rem",
                 fontWeight: 600,
                 letterSpacing: "0.08em",
@@ -388,7 +388,7 @@ export default function AgentSandbox() {
               <span
                 style={{
                   marginLeft: "8px",
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "'Geist Mono', monospace",
                   fontSize: "0.75rem",
                   color: "var(--text-muted)",
                 }}
@@ -401,19 +401,19 @@ export default function AgentSandbox() {
             <div style={{ display: "flex", alignItems: "center", gap: "1.25rem", flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <Activity size={13} style={{ color: "#38bdf8" }} />
-                <span style={{ fontSize: "0.75rem", fontFamily: "'JetBrains Mono', monospace", color: "var(--text-muted)" }}>
+                <span style={{ fontSize: "0.75rem", fontFamily: "'Geist Mono', monospace", color: "var(--text-muted)" }}>
                   Latency: <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>{scenario.metrics.latency}</span>
                 </span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <Cpu size={13} style={{ color: "#a855f7" }} />
-                <span style={{ fontSize: "0.75rem", fontFamily: "'JetBrains Mono', monospace", color: "var(--text-muted)" }}>
+                <span style={{ fontSize: "0.75rem", fontFamily: "'Geist Mono', monospace", color: "var(--text-muted)" }}>
                   Accuracy: <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>{scenario.metrics.accuracy}</span>
                 </span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <Layers size={13} style={{ color: "#4ade80" }} />
-                <span style={{ fontSize: "0.75rem", fontFamily: "'JetBrains Mono', monospace", color: "var(--text-muted)" }}>
+                <span style={{ fontSize: "0.75rem", fontFamily: "'Geist Mono', monospace", color: "var(--text-muted)" }}>
                   Tools: <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>{scenario.metrics.toolsUsed}</span>
                 </span>
               </div>
@@ -509,7 +509,7 @@ export default function AgentSandbox() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span
                   style={{
-                    fontFamily: "'JetBrains Mono', monospace",
+                    fontFamily: "'Geist Mono', monospace",
                     fontSize: "0.75rem",
                     color: "var(--text-muted)",
                     textTransform: "uppercase",
@@ -520,7 +520,7 @@ export default function AgentSandbox() {
                 </span>
                 <span
                   style={{
-                    fontFamily: "'JetBrains Mono', monospace",
+                    fontFamily: "'Geist Mono', monospace",
                     fontSize: "0.7rem",
                     padding: "2px 8px",
                     borderRadius: "100px",
@@ -575,7 +575,7 @@ export default function AgentSandbox() {
                           justifyContent: "center",
                           fontSize: "0.75rem",
                           fontWeight: 700,
-                          fontFamily: "'JetBrains Mono', monospace",
+                          fontFamily: "'Geist Mono', monospace",
                           background: isDone
                             ? "#10b981"
                             : isActive
@@ -609,7 +609,7 @@ export default function AgentSandbox() {
                           </h4>
                           <span
                             style={{
-                              fontFamily: "'JetBrains Mono', monospace",
+                              fontFamily: "'Geist Mono', monospace",
                               fontSize: "0.7rem",
                               color: "var(--text-muted)",
                               flexShrink: 0,
@@ -638,7 +638,7 @@ export default function AgentSandbox() {
                               gap: "4px",
                               marginTop: "6px",
                               fontSize: "0.7rem",
-                              fontFamily: "'JetBrains Mono', monospace",
+                              fontFamily: "'Geist Mono', monospace",
                               color: "#38bdf8",
                             }}
                           >
@@ -675,7 +675,7 @@ export default function AgentSandbox() {
                   <button
                     onClick={() => setActiveTab("visual")}
                     style={{
-                      fontFamily: "'JetBrains Mono', monospace",
+                      fontFamily: "'Geist Mono', monospace",
                       fontSize: "0.75rem",
                       padding: "4px 10px",
                       borderRadius: "6px",
@@ -690,7 +690,7 @@ export default function AgentSandbox() {
                   <button
                     onClick={() => setActiveTab("json")}
                     style={{
-                      fontFamily: "'JetBrains Mono', monospace",
+                      fontFamily: "'Geist Mono', monospace",
                       fontSize: "0.75rem",
                       padding: "4px 10px",
                       borderRadius: "6px",
@@ -705,7 +705,7 @@ export default function AgentSandbox() {
                 </div>
                 <span
                   style={{
-                    fontFamily: "'JetBrains Mono', monospace",
+                    fontFamily: "'Geist Mono', monospace",
                     fontSize: "0.7rem",
                     color: "var(--text-muted)",
                   }}
@@ -726,7 +726,7 @@ export default function AgentSandbox() {
                   background: "rgba(7, 8, 12, 0.9)",
                   border: "1px solid rgba(255, 255, 255, 0.05)",
                   borderRadius: "12px",
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "'Geist Mono', monospace",
                   fontSize: "0.78rem",
                   lineHeight: 1.6,
                 }}
@@ -821,7 +821,7 @@ export default function AgentSandbox() {
             <span>
               Production architecture deployed at <strong>{scenario.badge}</strong>
             </span>
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", color: "#a855f7" }}>
+            <span style={{ fontFamily: "'Geist Mono', monospace", color: "#a855f7" }}>
               Ready for enterprise integration
             </span>
           </div>

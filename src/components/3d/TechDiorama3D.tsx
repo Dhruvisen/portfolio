@@ -690,7 +690,7 @@ export default function TechDiorama3D() {
             borderRadius: "100px",
             color: COLORS.lavender,
             fontSize: "0.82rem",
-            fontFamily: "'JetBrains Mono', monospace",
+            fontFamily: "'Geist Mono', monospace",
             display: "flex",
             alignItems: "center",
             gap: "8px",
@@ -733,7 +733,7 @@ export default function TechDiorama3D() {
               <Cpu size={20} style={{ color: COLORS.cyan }} />
               <span
                 style={{
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "'Geist Mono', monospace",
                   fontWeight: 600,
                   color: "#fff",
                   fontSize: "1rem",
@@ -822,7 +822,7 @@ export default function TechDiorama3D() {
                     style={{
                       fontSize: "0.75rem",
                       color: COLORS.cyan,
-                      fontFamily: "'JetBrains Mono', monospace",
+                      fontFamily: "'Geist Mono', monospace",
                     }}
                   >
                     {proj.category}
@@ -860,7 +860,7 @@ export default function TechDiorama3D() {
                       borderRadius: "100px",
                       background: "rgba(34, 211, 238, 0.15)",
                       color: COLORS.cyan,
-                      fontFamily: "'JetBrains Mono', monospace",
+                      fontFamily: "'Geist Mono', monospace",
                     }}
                   >
                     {projects[activeProjectIdx].category}
@@ -894,7 +894,7 @@ export default function TechDiorama3D() {
                       fontSize: "0.8rem",
                       color: "var(--text-muted)",
                       marginBottom: "8px",
-                      fontFamily: "'JetBrains Mono', monospace",
+                      fontFamily: "'Geist Mono', monospace",
                     }}
                   >
                     TECHNOLOGY STACK
@@ -910,7 +910,7 @@ export default function TechDiorama3D() {
                           background: "rgba(167, 139, 250, 0.1)",
                           border: "1px solid rgba(167, 139, 250, 0.2)",
                           color: COLORS.lavender,
-                          fontFamily: "'JetBrains Mono', monospace",
+                          fontFamily: "'Geist Mono', monospace",
                         }}
                       >
                         {tag}

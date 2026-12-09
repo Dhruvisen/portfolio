@@ -74,7 +74,16 @@ export default function Experience() {
                   </div>
 
                   {/* Content */}
-                  <div className="glass-card" style={{ flex: 1, padding: "1.75rem" }}>
+                  <div
+                    className="ref-card p-7 sm:p-9"
+                    style={
+                      {
+                        flex: 1,
+                        "--hue": idx === 0 ? "var(--accent)" : "var(--accent-2)",
+                      } as React.CSSProperties
+                    }
+                  >
+                    <div className="mesh" aria-hidden="true" />
                     {/* Header */}
                     <div
                       style={{
@@ -90,9 +99,10 @@ export default function Experience() {
                         <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "0.25rem" }}>
                           <h3
                             style={{
-                              fontSize: "1.15rem",
-                              fontWeight: 700,
-                              color: "var(--text-primary)",
+                              fontFamily: "'Instrument Serif', Georgia, serif",
+                              fontSize: "1.85rem",
+                              fontWeight: 400,
+                              color: "var(--ink)",
                             }}
                           >
                             {exp.company}
@@ -101,7 +111,7 @@ export default function Experience() {
                             <span
                               style={{
                                 fontSize: "0.7rem",
-                                fontFamily: "'JetBrains Mono', monospace",
+                                fontFamily: "'Geist Mono', monospace",
                                 fontWeight: 600,
                                 padding: "2px 8px",
                                 borderRadius: "100px",
@@ -127,7 +137,7 @@ export default function Experience() {
                             gap: "5px",
                             fontSize: "0.8rem",
                             color: "var(--text-muted)",
-                            fontFamily: "'JetBrains Mono', monospace",
+                            fontFamily: "'Geist Mono', monospace",
                           }}
                         >
                           <Calendar size={12} />

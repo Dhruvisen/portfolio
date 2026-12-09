@@ -206,13 +206,13 @@ export default function CommandPalette() {
               outline: "none",
               color: "#ffffff",
               fontSize: "1rem",
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "'Geist', sans-serif",
             }}
           />
           <kbd
             style={{
               fontSize: "0.7rem",
-              fontFamily: "'JetBrains Mono', monospace",
+              fontFamily: "'Geist Mono', monospace",
               padding: "3px 7px",
               borderRadius: "6px",
               background: "rgba(255, 255, 255, 0.08)",
@@ -298,7 +298,7 @@ export default function CommandPalette() {
           }}
         >
           <span>Use &uarr; &darr; to navigate · &crarr; to select</span>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Antigravity HUD</span>
+          <span style={{ fontFamily: "'Geist Mono', monospace" }}>Antigravity HUD</span>
         </div>
       </div>
     </div>

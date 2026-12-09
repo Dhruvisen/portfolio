@@ -1,142 +1,33 @@
 "use client";
-import { Mail, Download, ExternalLink } from "lucide-react";
+
+import { Mail, Download, ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
-import { personal, education, certifications } from "@/data/portfolio";
+import { personal } from "@/data/portfolio";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer
       style={{
-        borderTop: "1px solid var(--border-card)",
-        background: "var(--bg-secondary)",
+        position: "relative",
+        zIndex: 2,
+        borderTop: "1px solid var(--line)",
+        background: "var(--bg-glass)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
       }}
     >
-      {/* Education & Certifications strip */}
-      <div className="section-padding" style={{ paddingBottom: "2rem" }}>
-        <div className="container-width">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "3rem",
-            }}
-          >
-            {/* Education */}
-            <div>
-              <h3
-                style={{
-                  fontSize: "0.75rem",
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontWeight: 600,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--accent-primary)",
-                  marginBottom: "1.125rem",
-                }}
-              >
-                Education
-              </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                {education.map((ed) => (
-                  <div key={ed.degree}>
-                    <div
-                      style={{
-                        fontSize: "0.875rem",
-                        fontWeight: 600,
-                        color: "var(--text-primary)",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      {ed.degree}
-                    </div>
-                    <div style={{ fontSize: "0.82rem", color: "var(--text-secondary)" }}>
-                      {ed.institution}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: "0.75rem",
-                        color: "var(--text-muted)",
-                        fontFamily: "'JetBrains Mono', monospace",
-                      }}
-                    >
-                      {ed.location} · {ed.duration}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Certifications & Hackathons */}
-            <div>
-              <h3
-                style={{
-                  fontSize: "0.75rem",
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontWeight: 600,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--accent-primary)",
-                  marginBottom: "1.125rem",
-                }}
-              >
-                Certifications & Achievements
-              </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.625rem" }}>
-                {certifications.map((cert) => (
-                  <div
-                    key={cert.title}
-                    style={{ display: "flex", gap: "8px", alignItems: "flex-start" }}
-                  >
-                    <span
-                      style={{
-                        flexShrink: 0,
-                        fontSize: "0.7rem",
-                        padding: "1px 6px",
-                        borderRadius: "4px",
-                        fontFamily: "'JetBrains Mono', monospace",
-                        fontWeight: 600,
-                        marginTop: "2px",
-                        background:
-                          cert.type === "hackathon"
-                            ? "rgba(167,139,250,0.1)"
-                            : "rgba(99,102,241,0.1)",
-                        color:
-                          cert.type === "hackathon"
-                            ? "var(--accent-violet)"
-                            : "var(--accent-secondary)",
-                        border: `1px solid ${
-                          cert.type === "hackathon"
-                            ? "rgba(167,139,250,0.25)"
-                            : "rgba(99,102,241,0.2)"
-                        }`,
-                      }}
-                    >
-                      {cert.type === "hackathon" ? "HK" : "CERT"}
-                    </span>
-                    <div>
-                      <div style={{ fontSize: "0.83rem", fontWeight: 500, color: "var(--text-secondary)" }}>
-                        {cert.title}
-                      </div>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
-                        {cert.issuer}
-                        {cert.detail ? ` · ${cert.detail}` : ""}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Divider */}
-      <div className="glow-line" />
-
-      {/* Bottom bar */}
-      <div className="container-width" style={{ padding: "1.25rem 1.5rem" }}>
+      <div
+        className="container-width"
+        style={{
+          padding: "1.75rem 1.5rem",
+        }}
+      >
         <div
           style={{
             display: "flex",
@@ -146,119 +37,136 @@ export default function Footer() {
             gap: "1rem",
           }}
         >
-          {/* Left: Name + role */}
-          <div>
-            <div
+          {/* Left: Brand + role */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "baseline",
+              gap: "0.85rem",
+              flexWrap: "wrap",
+            }}
+          >
+            <span
               style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontWeight: 700,
-                fontSize: "0.9rem",
-                color: "var(--text-primary)",
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: "1.35rem",
+                color: "var(--ink)",
               }}
             >
               {personal.name}
-            </div>
-            <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
-              {personal.title}
-            </div>
+              <span style={{ color: "var(--accent-2)", fontStyle: "italic" }}>
+                .
+              </span>
+            </span>
+            <span
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.75rem",
+                color: "var(--muted)",
+              }}
+            >
+              {personal.title} · {personal.location}
+            </span>
           </div>
 
-          {/* Center: Links */}
-          <div style={{ display: "flex", gap: "0.625rem" }}>
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "34px",
-                height: "34px",
-                borderRadius: "8px",
-                background: "var(--bg-card)",
-                border: "1px solid var(--border-card)",
-                color: "var(--text-secondary)",
-                transition: "all 0.2s",
-              }}
-            >
-              <GithubIcon size={14} />
-            </a>
-            <a
-              href={personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "34px",
-                height: "34px",
-                borderRadius: "8px",
-                background: "var(--bg-card)",
-                border: "1px solid var(--border-card)",
-                color: "var(--text-secondary)",
-                transition: "all 0.2s",
-              }}
-            >
-              <LinkedinIcon size={14} />
-            </a>
-            <a
-              href={`mailto:${personal.email}`}
-              aria-label="Email"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "34px",
-                height: "34px",
-                borderRadius: "8px",
-                background: "var(--bg-card)",
-                border: "1px solid var(--border-card)",
-                color: "var(--text-secondary)",
-                transition: "all 0.2s",
-              }}
-            >
-              <Mail size={14} />
-            </a>
-            <a
-              href={personal.resumeUrl}
-              download
-              aria-label="Download Resume"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "34px",
-                height: "34px",
-                borderRadius: "8px",
-                background: "var(--bg-card)",
-                border: "1px solid var(--border-card)",
-                color: "var(--text-secondary)",
-                transition: "all 0.2s",
-              }}
-            >
-              <Download size={14} />
-            </a>
+          {/* Center: Minimal Pill Links */}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            {[
+              {
+                href: personal.github,
+                label: "GitHub",
+                icon: GithubIcon,
+                external: true,
+              },
+              {
+                href: personal.linkedin,
+                label: "LinkedIn",
+                icon: LinkedinIcon,
+                external: true,
+              },
+              {
+                href: `mailto:${personal.email}`,
+                label: "Email",
+                icon: Mail,
+                external: false,
+              },
+              {
+                href: personal.resumeUrl,
+                label: "Resume",
+                icon: Download,
+                external: false,
+                download: true,
+              },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                download={item.download}
+                aria-label={item.label}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "34px",
+                  height: "34px",
+                  borderRadius: "9999px",
+                  background: "var(--glass)",
+                  border: "1px solid var(--line)",
+                  color: "var(--muted)",
+                  transition: "color 0.2s ease, border-color 0.2s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = "var(--ink)";
+                  e.currentTarget.style.borderColor = "var(--line-strong)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = "var(--muted)";
+                  e.currentTarget.style.borderColor = "var(--line)";
+                }}
+              >
+                <item.icon size={15} />
+              </a>
+            ))}
           </div>
 
-          {/* Right: Copyright */}
-          <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
-            © {year} {personal.name}. All rights reserved.
+          {/* Right: Copyright + Back to top */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "1rem",
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: "0.74rem",
+              color: "var(--muted)",
+            }}
+          >
+            <span>
+              © {year} {personal.name}
+            </span>
+            <button
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "4px",
+                background: "none",
+                border: "none",
+                color: "var(--ink)",
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: "0.74rem",
+                cursor: "pointer",
+                padding: 0,
+              }}
+            >
+              <span>Top</span>
+              <ArrowUp size={13} style={{ color: "var(--accent)" }} />
+            </button>
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 680px) {
-          footer .container-width > div:first-child > div {
-            grid-template-columns: 1fr !important;
-            gap: 2rem !important;
-          }
-        }
-      `}</style>
     </footer>
   );
 }
