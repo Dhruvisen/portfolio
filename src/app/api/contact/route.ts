@@ -11,9 +11,10 @@ export async function POST(req: NextRequest) {
 
     const targetEmail = personal.email || "dhruvisenjaliya05@gmail.com";
 
-    // FormSubmit API call with valid server Referer
+    // FormSubmit API call with valid server Referer and timeout
     const res = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
       method: "POST",
+      signal: AbortSignal.timeout(6000),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",

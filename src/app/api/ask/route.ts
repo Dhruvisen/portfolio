@@ -1,29 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Portfolio AI Assistant API Endpoint
- * Grounded in Dhruvi Senjaliya's verified portfolio data.
- * Explicitly answers 2 years of experience in AI/ML & Deep Learning (DL).
+ * Instant Local Portfolio Q&A Engine
+ * -----------------------------------------------------------------------------
+ * Answers questions about Dhruvi Senjaliya in <5ms using structured knowledge
+ * matching and weighted keyword/phrase scoring — no external API or slow local
+ * LLM cold-starts required.
  */
-
-const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY || "";
-const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
-const MODEL = process.env.PRIMARY_LLM_MODEL || "meta/llama-3.2-11b-vision-instruct";
-
-const SYSTEM_PROMPT = `You are a helpful portfolio assistant for Dhruvi Senjaliya, an AI/ML Developer based in Gujarat, India.
-When asked about her total experience or experience in AI/ML/DL (Deep Learning), state clearly that Dhruvi Senjaliya has 2 years of professional experience in AI/ML and Deep Learning development.
-
-VERIFIED DETAILS:
-- Name: Dhruvi Senjaliya (AI/ML Developer)
-- Total Experience: 2 years of professional experience in AI/ML & Deep Learning (DL)
-- Email: dhruvisenjaliya05@gmail.com | Phone: +91 8320262914
-- LinkedIn: linkedin.com/in/dhruvi-senjaliya-487078247/ | GitHub: github.com/Dhruvisen
-- Current Role: AI/ML Developer at Hexylon Analytics (Feb 2025–Present) building an Agentic ERP platform with HR & Purchase AI agents, Tesseract OCR invoice parsing, database RAG tools, Playwright browser automation, Naukri scraper, TTS fine-tuning (Orpheus/Veena), and face tracking.
-- Previous Role: AI/ML Intern at Bluepixel Technologies LLP (Jul 2024–Jan 2025) building a pathology report AI analysis system using Gemini-1.5-Flash, Django, MySQL, NLTK.
-- Key Projects: Agentic ERP Platform (Hexylon), CodeBase RAG (LlamaIndex + pgvector + Gemini), RAG Pipeline System (ChromaDB + Qdrant), Pathology Report AI Extractor, Real-Time Face Recognition Attendance (OpenCV), Multi-PDF Chat AI Agent.
-- Technical Skills: Python, SQL, LlamaIndex, RAG, LLMs, Agentic AI, Deep Learning (DL), FastAPI, Django, MySQL, Redis, pgvector, ChromaDB, Qdrant, OpenCV, Tesseract OCR, Playwright.
-- Education: B.E. in IT from Babaria Institute of Technology, Vadodara (2020–2024).
-- Hackathons & Certifications: Smart India Hackathon (SIH-2022 Finale), SSIP-2022 Hackathon Regional, IBM Relational Databases 101, Great Learning Machine Learning & Python.`;
 
 const PORTFOLIO_DATA = {
   name: "Dhruvi Senjaliya",
@@ -35,57 +18,238 @@ const PORTFOLIO_DATA = {
   github: "github.com/Dhruvisen",
 };
 
-/**
- * Intelligent Local RAG Engine with 2 Years Experience Rule
- */
-function getLocalPortfolioResponse(userQuery: string): string {
-  const query = userQuery.toLowerCase();
+interface KnowledgeEntry {
+  id: string;
+  keywords: string[];
+  phrases: string[];
+  weight?: number;
+  answer: string;
+}
 
-  // Explicit handling for years of experience queries (DL, AI, ML, total)
-  if (
-    query.includes("how many year") ||
-    query.includes("years of experience") ||
-    query.includes("how long") ||
-    query.includes("experience in dl") ||
-    query.includes("dl experience") ||
-    query.includes("deep learning experience")
-  ) {
-    return `Dhruvi Senjaliya has 2 years of professional experience in AI/ML and Deep Learning (DL) development. She currently works as an AI/ML Developer at Hexylon Analytics building an enterprise Agentic ERP platform, and previously worked at Bluepixel Technologies LLP.`;
+const KNOWLEDGE_BASE: KnowledgeEntry[] = [
+  {
+    id: "years-experience",
+    phrases: [
+      "how many year",
+      "years of experience",
+      "how long",
+      "experience in dl",
+      "dl experience",
+      "deep learning experience",
+      "total experience",
+    ],
+    keywords: ["years", "duration", "tenure"],
+    weight: 3,
+    answer:
+      "Dhruvi Senjaliya has 2 years of professional experience in AI/ML and Deep Learning (DL) development. She currently works as an AI/ML Developer at Hexylon Analytics building an enterprise Agentic ERP platform, and previously worked as an AI/ML Intern at Bluepixel Technologies LLP.",
+  },
+  {
+    id: "hexylon",
+    phrases: [
+      "hexylon analytics",
+      "current job",
+      "current role",
+      "present company",
+      "agentic erp",
+      "erp platform",
+    ],
+    keywords: [
+      "hexylon",
+      "erp",
+      "current",
+      "present",
+      "purchase",
+      "hr",
+      "playwright",
+      "naukri",
+      "tts",
+      "orpheus",
+      "veena",
+      "inward",
+    ],
+    weight: 2,
+    answer:
+      "At Hexylon Analytics (Feb 2025 – Present, Ahmedabad), Dhruvi works as an AI/ML Developer building an enterprise Agentic ERP platform. She designed HR and Purchase AI agents, automated gate inward invoice/document parsing with Tesseract OCR, built database RAG tools and Playwright browser automation, scraped Naukri job applications, fine-tuned Orpheus TTS & integrated Veena TTS, and implemented face tracking.",
+  },
+  {
+    id: "bluepixel",
+    phrases: ["bluepixel technologies", "internship", "previous role", "past job"],
+    keywords: ["bluepixel", "intern", "internship", "pathology", "lab", "gemini"],
+    weight: 2,
+    answer:
+      "At Bluepixel Technologies LLP (Jul 2024 – Jan 2025, Ahmedabad), Dhruvi worked as an AI/ML Intern. She built an end-to-end Pathology Report Analysis & Lab Data Extraction system using Gemini-1.5-Flash, NLTK for domain text processing, Django, and MySQL to extract lab parameters, units, and flag out-of-range values.",
+  },
+  {
+    id: "experience-overview",
+    phrases: ["work experience", "career", "job history", "where does she work"],
+    keywords: ["experience", "job", "company", "role", "career", "workplace"],
+    answer:
+      "Dhruvi has 2 years of experience in AI/ML & Deep Learning:\n• AI/ML Developer at Hexylon Analytics (Feb 2025 – Present): Enterprise Agentic ERP platform (HR & Purchase agents, Tesseract OCR, Playwright, RAG tools, TTS, face tracking).\n• AI/ML Intern at Bluepixel Technologies LLP (Jul 2024 – Jan 2025): Automated Pathology Report AI extraction with Gemini-1.5-Flash, NLTK, Django & MySQL.",
+  },
+  {
+    id: "codebase-rag",
+    phrases: ["codebase rag", "codebase-rag", "ast chunking", "code q&a"],
+    keywords: ["codebase", "ast", "llamaindex", "pgvector"],
+    weight: 2,
+    answer:
+      "CodeBase RAG is an AI code intelligence tool Dhruvi built using LlamaIndex, pgvector, and Gemini. It uses AST-aware code chunking and semantic vector retrieval to answer questions across large repositories accurately.",
+  },
+  {
+    id: "rag-expertise",
+    phrases: ["rag pipeline", "vector database", "multi pdf", "multi-pdf", "doc engine"],
+    keywords: ["rag", "retrieval", "vector", "chromadb", "qdrant", "pgvector", "pdf", "embeddings"],
+    answer:
+      "Dhruvi specializes in production RAG architectures: she built CodeBase RAG (LlamaIndex + pgvector + Gemini), a modular RAG Pipeline System supporting ChromaDB and Qdrant, a Multi-PDF Chat AI Agent, and database-driven RAG tools for enterprise ERP workflows.",
+  },
+  {
+    id: "face-recognition",
+    phrases: ["face recognition", "face tracking", "attendance system"],
+    keywords: ["face", "attendance", "opencv", "vision", "camera"],
+    weight: 2,
+    answer:
+      "Dhruvi built a Real-Time Face Recognition & Attendance system using Python and OpenCV for live face detection, tracking, and automated attendance modules.",
+  },
+  {
+    id: "projects-overview",
+    phrases: ["what has she built", "key projects", "portfolio projects", "show projects"],
+    keywords: ["project", "projects", "built", "apps", "repositories", "repos"],
+    answer:
+      "Dhruvi's key production & open-source AI projects include:\n1. Agentic ERP Platform (Enterprise HR & Purchase Agents, Tesseract OCR, Playwright)\n2. CodeBase RAG (LlamaIndex + pgvector + Gemini codebase Q&A)\n3. RAG Pipeline System (ChromaDB & Qdrant vector backends)\n4. Pathology Report AI Extractor (Gemini-1.5-Flash + Django + MySQL)\n5. Real-Time Face Recognition & Attendance (OpenCV)\n6. Multi-PDF Chat AI Agent.",
+  },
+  {
+    id: "skills",
+    phrases: ["tech stack", "technical skills", "what tools", "programming languages"],
+    keywords: [
+      "skill",
+      "skills",
+      "tech",
+      "stack",
+      "language",
+      "languages",
+      "framework",
+      "frameworks",
+      "python",
+      "fastapi",
+      "django",
+      "sql",
+      "mysql",
+      "redis",
+      "llm",
+      "llms",
+      "agentic",
+      "ocr",
+      "tesseract",
+    ],
+    answer:
+      "Dhruvi's core technical stack:\n• AI & LLMs: RAG pipelines, Agentic AI, LLM fine-tuning, Deep Learning (DL), NLP, OpenCV, Tesseract OCR, Orpheus/Veena TTS\n• Frameworks & Orchestration: LlamaIndex, LangChain, Playwright\n• Backend & Databases: Python, FastAPI, Django, SQL, MySQL, Redis, pgvector, ChromaDB, Qdrant.",
+  },
+  {
+    id: "education",
+    phrases: ["education", "college", "university", "degree", "bachelor"],
+    keywords: ["education", "college", "degree", "study", "babaria", "vadodara", "school", "junagadh"],
+    answer:
+      "Dhruvi holds a B.E. in Information Technology from Babaria Institute of Technology, Vadodara (2020–2024), and completed Higher Secondary at Alpha Vidhya Sankul, Junagadh (2018–2020).",
+  },
+  {
+    id: "achievements",
+    phrases: ["hackathon", "certifications", "achievements", "awards"],
+    keywords: ["hackathon", "sih", "ssip", "certification", "certifications", "certificate", "ibm", "tableau", "finale"],
+    answer:
+      "Dhruvi is a 2x hackathon finalist — Smart India Hackathon (SIH-2022) Finale Round and SSIP-2022 Hackathon Regional Round. Her certifications include IBM SQL and Relational Databases 101, plus Great Learning courses in Machine Learning, Python, and Tableau.",
+  },
+  {
+    id: "contact",
+    phrases: [
+      "how to contact",
+      "reach out",
+      "hire her",
+      "open to work",
+      "phone number",
+      "email address",
+    ],
+    keywords: [
+      "contact",
+      "email",
+      "mail",
+      "phone",
+      "call",
+      "reach",
+      "hire",
+      "freelance",
+      "available",
+      "opportunity",
+      "opportunities",
+      "linkedin",
+      "github",
+      "location",
+    ],
+    answer: `Dhruvi is open to full-time roles and freelance AI/ML projects! You can reach her at:\n• Email: ${PORTFOLIO_DATA.email}\n• Phone: ${PORTFOLIO_DATA.phone}\n• LinkedIn: ${PORTFOLIO_DATA.linkedin}\n• GitHub: ${PORTFOLIO_DATA.github}\n• Location: ${PORTFOLIO_DATA.location}`,
+  },
+  {
+    id: "about",
+    phrases: ["who is dhruvi", "tell me about", "about her", "introduce"],
+    keywords: ["who", "dhruvi", "about", "bio", "summary", "profile"],
+    answer:
+      "Dhruvi Senjaliya is an AI/ML Developer based in Gujarat, India, with 2 years of experience in AI/ML & Deep Learning. She builds production-ready AI systems with LLMs, RAG pipelines, Agentic AI, OCR, and intelligent enterprise automation using FastAPI and Django.",
+  },
+];
+
+function getPortfolioAnswer(userQuery: string): string {
+  const raw = userQuery.trim();
+  const query = raw.toLowerCase();
+
+  if (!query) {
+    return "Ask me anything about Dhruvi's experience, projects, AI/ML skills, education, or contact details!";
   }
 
-  if (query.includes("project") || query.includes("built") || query.includes("work")) {
-    return `Dhruvi has built key production and open-source AI projects including:\n1. Agentic ERP Platform (Enterprise HR & Purchase Agents, OCR, Playwright automation)\n2. CodeBase RAG (LlamaIndex + pgvector + Gemini codebase Q&A)\n3. RAG Pipeline System (ChromaDB + Qdrant backends)\n4. Pathology Report AI Extractor (Gemini-1.5-Flash medical parsing)\n5. Face Recognition Attendance (OpenCV live tracking)\n6. Multi-PDF Chat AI Agent.`;
+  // Instant greeting & polite small-talk handling
+  if (/^(hi|hello|hey|hii|hola|namaste|good\s*(morning|afternoon|evening)|yo)\b[!?.]*$/i.test(query)) {
+    return "Hi! 👋 I'm Dhruvi's portfolio assistant. You can ask me about her 2 years of AI/ML experience, Agentic ERP & RAG projects, tech stack, education, or how to contact her!";
   }
 
-  if (query.includes("rag") || query.includes("retrieval") || query.includes("vector")) {
-    return `Dhruvi has extensive RAG expertise: she built CodeBase RAG with AST-aware code chunking (LlamaIndex + pgvector + Gemini), modular RAG pipelines with ChromaDB & Qdrant vector databases, and document RAG chat engines for enterprise workflows.`;
+  if (/^(thanks|thank you|thx|ty|ok|okay|cool|great|nice)\b[!?.]*$/i.test(query)) {
+    return "You're welcome! Let me know if you'd like to know more about Dhruvi's projects, experience, or contact details.";
   }
 
-  if (query.includes("erp") || query.includes("hexylon") || query.includes("agent")) {
-    return `At Hexylon Analytics, Dhruvi builds an enterprise Agentic ERP platform. She developed HR & Purchase AI agents, automated gate inward processes with Tesseract OCR, built database RAG tools, Playwright browser automation, Naukri scraper, and fine-tuned TTS models.`;
+  if (/^(bye|goodbye|see ya)\b[!?.]*$/i.test(query)) {
+    return `Goodbye! Feel free to reach out to Dhruvi anytime at ${PORTFOLIO_DATA.email}.`;
   }
 
-  if (query.includes("experience") || query.includes("job") || query.includes("company") || query.includes("role")) {
-    return `Dhruvi Senjaliya has 2 years of professional experience in AI/ML and Deep Learning development. She currently works as an AI/ML Developer at Hexylon Analytics (Feb 2025–Present) building an Agentic ERP platform, and previously worked as an AI/ML Intern at Bluepixel Technologies LLP (Jul 2024–Jan 2025).`;
+  // Tokenize query for clean word-boundary matching
+  const tokens = new Set(query.replace(/[^a-z0-9+.#-]/g, " ").split(/\s+/).filter(Boolean));
+
+  let bestEntry: KnowledgeEntry | null = null;
+  let bestScore = 0;
+
+  for (const entry of KNOWLEDGE_BASE) {
+    let score = 0;
+    const multiplier = entry.weight ?? 1;
+
+    for (const phrase of entry.phrases) {
+      if (query.includes(phrase)) {
+        score += 5 * multiplier;
+      }
+    }
+
+    for (const kw of entry.keywords) {
+      if (tokens.has(kw)) {
+        score += 2 * multiplier;
+      } else if (kw.length >= 4 && query.includes(kw)) {
+        score += 1 * multiplier;
+      }
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestEntry = entry;
+    }
   }
 
-  if (query.includes("skill") || query.includes("tech") || query.includes("stack") || query.includes("language")) {
-    return `Dhruvi specializes in Python, SQL, LlamaIndex, RAG pipelines, LLM fine-tuning, Agentic AI, Deep Learning (DL), FastAPI, Django, MySQL, Redis, pgvector, ChromaDB, Qdrant, OpenCV, Tesseract OCR, and Playwright.`;
+  if (bestEntry && bestScore > 0) {
+    return bestEntry.answer;
   }
 
-  if (query.includes("education") || query.includes("college") || query.includes("degree") || query.includes("study")) {
-    return `Dhruvi holds a Bachelor of Engineering (B.E.) in Information Technology from Babaria Institute of Technology, Vadodara (2020–2024).`;
-  }
-
-  if (query.includes("contact") || query.includes("email") || query.includes("reach") || query.includes("linkedin") || query.includes("github")) {
-    return `You can reach Dhruvi via email at ${PORTFOLIO_DATA.email}, connect on LinkedIn (${PORTFOLIO_DATA.linkedin}), or check out her open-source code on GitHub (${PORTFOLIO_DATA.github}).`;
-  }
-
-  if (query.includes("who") || query.includes("dhruvi") || query.includes("about")) {
-    return `Dhruvi Senjaliya is an AI/ML Developer based in Gujarat, India, with 2 years of experience in AI/ML & Deep Learning. She specializes in building production-ready AI systems with LLMs, RAG pipelines, Agentic AI, and intelligent enterprise automation.`;
-  }
-
-  return `Dhruvi Senjaliya is an AI/ML Developer with 2 years of experience specializing in LLMs, RAG pipelines, Agentic AI, Deep Learning, and enterprise automation. She currently works at Hexylon Analytics building an Agentic ERP platform. Feel free to ask about her projects, experience, skills, or contact info!`;
+  return "Dhruvi Senjaliya is an AI/ML Developer with 2 years of experience specializing in LLMs, RAG pipelines, Agentic AI, Deep Learning, and enterprise automation at Hexylon Analytics. Try asking about her projects, experience, skills, education, or contact info!";
 }
 
 export async function POST(req: NextRequest) {
@@ -97,58 +261,11 @@ export async function POST(req: NextRequest) {
     }
 
     const lastMessage = messages[messages.length - 1];
-    const userQuery = lastMessage?.content || "";
+    const userQuery = typeof lastMessage?.content === "string" ? lastMessage.content : "";
 
-    // If query asks about years of experience / DL experience, return the 2-year answer directly
-    const lowerQuery = userQuery.toLowerCase();
-    if (
-      lowerQuery.includes("how many year") ||
-      lowerQuery.includes("years of experience") ||
-      lowerQuery.includes("experience in dl") ||
-      lowerQuery.includes("dl experience") ||
-      lowerQuery.includes("deep learning experience")
-    ) {
-      return NextResponse.json({
-        content: getLocalPortfolioResponse(userQuery),
-      });
-    }
-
-    // If NVIDIA_API_KEY is configured, try calling external LLM API
-    if (NVIDIA_API_KEY && NVIDIA_API_KEY.startsWith("nvapi-")) {
-      try {
-        const conversation = [
-          { role: "system", content: SYSTEM_PROMPT },
-          ...messages.slice(-6),
-        ];
-
-        const response = await fetch(`${NVIDIA_BASE_URL}/chat/completions`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${NVIDIA_API_KEY}`,
-          },
-          body: JSON.stringify({
-            model: MODEL,
-            messages: conversation,
-            temperature: 0.3,
-            max_tokens: 350,
-          }),
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          const content = data.choices?.[0]?.message?.content;
-          if (content) {
-            return NextResponse.json({ content });
-          }
-        }
-      } catch (e) {
-        console.error("External LLM call failed, switching to local RAG fallback:", e);
-      }
-    }
-
-    const localAnswer = getLocalPortfolioResponse(userQuery);
-    return NextResponse.json({ content: localAnswer });
+    return NextResponse.json({
+      content: getPortfolioAnswer(userQuery),
+    });
   } catch (err) {
     console.error("Ask API error:", err);
     return NextResponse.json({

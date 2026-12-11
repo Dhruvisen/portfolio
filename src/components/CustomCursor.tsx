@@ -173,26 +173,12 @@ export default function CustomCursor() {
         )}
       </div>
 
-      {/* Precision center dot */}
+      {/* Precision center dot hidden when native cursor is active */}
       <div
         ref={dotRef}
         aria-hidden="true"
         style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: hovering ? "5px" : "6px",
-          height: hovering ? "5px" : "6px",
-          marginLeft: hovering ? "-2.5px" : "-3px",
-          marginTop: hovering ? "-2.5px" : "-3px",
-          borderRadius: "50%",
-          background: "#c084fc",
-          boxShadow: "0 0 10px rgba(192, 132, 252, 0.9)",
-          pointerEvents: "none",
-          zIndex: 9999,
-          opacity: visible && !cursorLabel ? 1 : 0,
-          transition: "width 0.15s ease, height 0.15s ease, opacity 0.2s ease",
-          willChange: "transform",
+          display: "none",
         }}
       />
     </>

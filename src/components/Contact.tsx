@@ -10,7 +10,7 @@
 
 import { useState, useRef } from "react";
 import dynamic from "next/dynamic";
-import { Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2, Copy, Check } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { personal } from "@/data/portfolio";
 
@@ -21,6 +21,7 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -45,6 +46,7 @@ export default function Contact() {
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
+        signal: AbortSignal.timeout(8000),
         headers: {
           "Content-Type": "application/json",
         },
@@ -93,19 +95,35 @@ export default function Contact() {
     outline: "none",
   };
 
+  const handleCopy = (label: string, value: string) => {
+    navigator.clipboard?.writeText(value);
+    setCopiedKey(label);
+    setTimeout(() => setCopiedKey(null), 1800);
+  };
+
   const contactLinks = [
     {
       icon: Mail,
       label: "Email",
       value: personal.email,
       href: `mailto:${personal.email}`,
+      copyable: true,
       color: "#6366f1",
+    },
+    {
+      icon: Phone,
+      label: "Phone",
+      value: personal.phone,
+      href: `tel:${personal.phone.replace(/\s+/g, "")}`,
+      copyable: true,
+      color: "#5eead4",
     },
     {
       icon: LinkedinIcon,
       label: "LinkedIn",
       value: "dhruvi-senjaliya",
       href: personal.linkedin,
+      copyable: false,
       color: "#0077b5",
     },
     {
@@ -113,14 +131,16 @@ export default function Contact() {
       label: "GitHub",
       value: "@Dhruvisen",
       href: personal.github,
-      color: "#e2e8f0",
+      copyable: false,
+      color: "#c084fc",
     },
     {
       icon: MapPin,
       label: "Location",
       value: personal.location,
       href: null,
-      color: "#22d3ee",
+      copyable: false,
+      color: "#7c9bff",
     },
   ];
 
@@ -186,41 +206,107 @@ export default function Contact() {
               >
                 <div className="mesh" aria-hidden="true" />
                 {link.href ? (
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith("mailto") ? undefined : "_blank"}
-                    rel="noopener noreferrer"
+                  <div
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      gap: "1rem",
-                      textDecoration: "none",
+                      justifyContent: "space-between",
+                      gap: "0.75rem",
                     }}
                   >
-                    <div
+                    <a
+                      href={link.href}
+                      target={
+                        link.href.startsWith("mailto") || link.href.startsWith("tel")
+                          ? undefined
+                          : "_blank"
+                      }
+                      rel={
+                        link.href.startsWith("mailto") || link.href.startsWith("tel")
+                          ? undefined
+                          : "noopener noreferrer"
+                      }
                       style={{
-                        width: "38px",
-                        height: "38px",
-                        borderRadius: "10px",
-                        background: `${link.color}15`,
-                        border: `1px solid ${link.color}30`,
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
+                        gap: "1rem",
+                        textDecoration: "none",
+                        minWidth: 0,
+                        flex: 1,
                       }}
                     >
-                      <link.icon size={16} style={{ color: link.color }} />
-                    </div>
-                    <div>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "2px" }}>
-                        {link.label}
+                      <div
+                        style={{
+                          width: "38px",
+                          height: "38px",
+                          borderRadius: "10px",
+                          background: `${link.color}15`,
+                          border: `1px solid ${link.color}30`,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <link.icon size={16} style={{ color: link.color }} />
                       </div>
-                      <div style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-primary)" }}>
-                        {link.value}
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "2px" }}>
+                          {link.label}
+                        </div>
+                        <div
+                          style={{
+                            fontSize: "0.875rem",
+                            fontWeight: 500,
+                            color: "var(--text-primary)",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {link.value}
+                        </div>
                       </div>
-                    </div>
-                  </a>
+                    </a>
+
+                    {link.copyable && (
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(link.label, link.value)}
+                        aria-label={`Copy ${link.label}`}
+                        title={`Copy ${link.label}`}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "5px",
+                          padding: "5px 10px",
+                          borderRadius: "9999px",
+                          background: "var(--glass)",
+                          border: "1px solid var(--line)",
+                          color:
+                            copiedKey === link.label
+                              ? "var(--accent-3)"
+                              : "var(--muted)",
+                          fontSize: "0.72rem",
+                          fontFamily: "'Geist Mono', monospace",
+                          cursor: "pointer",
+                          flexShrink: 0,
+                        }}
+                      >
+                        {copiedKey === link.label ? (
+                          <>
+                            <Check size={12} />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={12} />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
                 ) : (
                   <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                     <div

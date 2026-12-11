@@ -35,7 +35,7 @@ export default function LoadingScreen() {
         justifyContent: "center",
         transition: "opacity 0.4s ease, visibility 0.4s ease",
         opacity: progress === 100 ? 0 : 1,
-        pointerEvents: progress === 100 ? "none" : "all",
+        pointerEvents: "none",
       }}
     >
       {/* 3D Wireframe Cube Loader */}
